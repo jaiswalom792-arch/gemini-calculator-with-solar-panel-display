@@ -1,0 +1,1288 @@
+# Gemini calculator ki sawal-jawab file (qa.txt)
+# Subject: BTET508T1 Basic Microprocessor and Application (8085)
+# Niyam:
+#  - Har sawal "Q:" se shuru, har jawab "A:" se shuru.
+#  - Jawab kai line ka ho sakta hai: "A:" ke baad wali saari lines,
+#    agli khaali line tak, jawab me gini jaati hain.
+#  - Jawab ke beech khaali line mat chhodo. Do sawal-jawab ke beech ek khaali line.
+#  - Sirf English letters, number aur symbol (Hindi lipi ya emoji nahi).
+#  - "#" se shuru hone wali line ignore hoti hai.
+#  - [1.3] = Unit 1 ka 3rd sawal (dhoondhne me aasaan).
+#  - 4 marks: "6M extra:" se pehle wala hissa.
+#    6 marks: poora jawab ("6M extra:" ke baad wala bhi).
+#  - ' (jaise RD') = active low signal.
+#  - Port address sab jagah: 8255 Port A = 80H, Port B = 81H,
+#    Port C = 82H, Control register = 83H.
+
+# ===== UNIT 1: Introduction to Microprocessor 8085 =====
+
+Q: [1.1] What is a microprocessor? Explain its basic functions.
+A: Definition: A microprocessor (uP) is a programmable, clock-driven, register-based electronic device made on a single IC. It reads binary instructions from memory, accepts binary data as input, processes the data as per the instructions and gives the result as output. It is the CPU of a computer on one chip.
+Examples: Intel 8085 (8-bit), Intel 8086 (16-bit).
+Main parts: 1) ALU - does arithmetic and logic operations. 2) Register array - temporary storage of data. 3) Control unit - gives timing and control signals.
+Basic functions:
+1) Fetch: reads the instruction (opcode) from memory using the address in PC.
+2) Decode: the instruction decoder finds which operation is to be done.
+3) Execute: does the operation (add, move, compare, jump etc).
+4) Data transfer: moves data between registers, memory and I/O devices.
+5) Arithmetic and logic: add, subtract, AND, OR, XOR, compare, rotate.
+6) Control and timing: gives RD', WR', ALE, IO/M' signals so all parts work in step.
+7) Responds to interrupts and external signals (HOLD, RESET, READY).
+6M extra:
+Microprocessor based system = uP + memory (ROM, RAM) + input/output devices, connected by address bus, data bus and control bus.
+The fetch-decode-execute cycle repeats for every instruction until HLT.
+Applications: computers, calculators, traffic light control, washing machines, industrial control, measuring instruments.
+
+Q: [1.2] Differentiate between a microprocessor and microcontroller with suitable examples.
+A: Microprocessor (uP) = only the CPU on a chip. Microcontroller (uC) = a complete small computer on a chip (CPU + memory + I/O + timers).
+1) Contents: uP has only ALU, registers and control unit. uC has CPU + RAM + ROM + I/O ports + timers + serial port (and ADC in many) on one chip.
+2) External parts: uP needs external memory and I/O chips. uC needs very few external parts.
+3) Circuit size: uP system is big and complex. uC system is small and compact.
+4) Cost: uP system cost is high. uC system cost is low.
+5) Power: uP uses more power. uC uses less power and has sleep modes.
+6) Use: uP is for general purpose work (computers, laptops). uC is for embedded, fixed tasks (washing machine, TV remote, microwave).
+7) Architecture: uP mostly Von Neumann (same memory for program and data). uC mostly Harvard (separate program and data memory).
+8) Instructions: uP has few bit-handling instructions. uC has many bit-handling instructions.
+Examples: uP - Intel 8085, 8086, Core i5, AMD Ryzen. uC - Intel 8051, PIC16F877A, ATmega328 (Arduino Uno), ESP32.
+6M extra:
+9) Speed: uP usually works at a higher clock speed; a lower clock is enough for a uC doing control jobs.
+10) Flexibility: in a uP system, memory and I/O size can be chosen as needed; in a uC they are fixed on the chip.
+Example: a desktop PC uses a uP (Intel Core) with separate RAM and hard disk; a washing machine uses a uC that has everything on one chip.
+
+Q: [1.3] Draw and explain the pin diagram of the 8085 microprocessor.
+A: 8085 is a 40-pin DIP IC that works on a single +5V supply.
+Pin list (pin no - name):
+1 X1, 2 X2, 3 RESET OUT, 4 SOD, 5 SID, 6 TRAP, 7 RST 7.5, 8 RST 6.5, 9 RST 5.5, 10 INTR, 11 INTA', 12-19 AD0-AD7, 20 Vss (GND).
+21-28 A8-A15, 29 S0, 30 ALE, 31 WR', 32 RD', 33 S1, 34 IO/M', 35 READY, 36 RESET IN', 37 CLK OUT, 38 HLDA, 39 HOLD, 40 Vcc (+5V).
+Drawing: pins 1 to 20 on the left side (top to bottom), pins 21 to 40 on the right side (bottom to top), so pin 40 is opposite pin 1.
+The pins are in 6 groups:
+1) Power and clock: Vcc (40) +5V, Vss (20) ground. X1, X2 (1, 2) crystal; internal clock = crystal frequency / 2. CLK OUT (37) gives clock to other chips.
+2) Address bus: A8-A15 (21-28) higher-order address, unidirectional.
+3) Multiplexed address/data bus: AD0-AD7 (12-19) carry the lower address in the first clock (T1) and data later. ALE separates them.
+4) Control and status: ALE (30) high when AD0-AD7 carry address. RD' (32) read. WR' (31) write. IO/M' (34) 1 = I/O, 0 = memory. S1, S0 (33, 29) show the type of machine cycle. READY (35) lets slow devices make the uP wait.
+5) Interrupts and external signals: TRAP, RST 7.5, RST 6.5, RST 5.5, INTR (6-10) interrupt inputs; INTA' (11) interrupt acknowledge; HOLD (39) DMA request; HLDA (38) hold acknowledge; RESET IN' (36) resets uP (PC = 0000H); RESET OUT (3) resets other chips.
+6) Serial I/O: SID (5) serial input, SOD (4) serial output.
+6M extra:
+Status table (IO/M' S1 S0 -> machine cycle):
+0 1 1 = opcode fetch
+0 1 0 = memory read
+0 0 1 = memory write
+1 1 0 = I/O read
+1 0 1 = I/O write
+1 1 1 = interrupt acknowledge
+Z 0 0 = halt (Z = high impedance)
+
+Q: [1.4] Draw and explain the architecture of the 8085 microprocessor.
+A: 8085 is an 8-bit uP (8-bit data bus and ALU) with a 16-bit address bus (64 KB memory). It has 40 pins, works on +5V and runs at 3 MHz.
+Blocks to draw (all joined by an 8-bit internal data bus): Accumulator, Temp register, Flag register and ALU; Instruction register, Instruction decoder and Timing and control unit; Register array (B, C, D, E, H, L, W, Z, SP, PC, incrementer/decrementer address latch); Interrupt control; Serial I/O control; Address buffer (A15-A8); Address/data buffer (AD7-AD0).
+Explanation:
+1) ALU: does arithmetic (add, subtract, increment, decrement) and logic (AND, OR, XOR, compare, rotate, complement). Works with the accumulator, temp register and flags.
+2) Accumulator (A): 8-bit register; holds one operand and the result of ALU operations.
+3) Flag register: 5 flags S, Z, AC, P, CY show the condition of the result.
+4) Register array: B, C, D, E, H, L are 8-bit and can be used as pairs BC, DE, HL. W, Z are temporary (not for the programmer). SP (16-bit) holds the stack top address. PC (16-bit) holds the address of the next instruction.
+5) Instruction register and decoder: holds the opcode fetched from memory and decodes it.
+6) Timing and control unit: gives control signals ALE, RD', WR', IO/M', S0, S1 and handles READY, HOLD, HLDA, RESET.
+6M extra:
+7) Interrupt control: handles the 5 hardware interrupts TRAP, RST 7.5, RST 6.5, RST 5.5, INTR and gives INTA'.
+8) Serial I/O control: SID and SOD pins for serial data, used with RIM and SIM instructions.
+9) Address buffer and address/data buffer: send the address out on A15-A8 and AD7-AD0; AD7-AD0 also carry data in both directions.
+10) Incrementer/decrementer address latch: increments PC and SP, or decrements SP.
+
+Q: [1.5] Explain the function of the Arithmetic and Logic Unit (ALU) in 8085.
+A: ALU (Arithmetic and Logic Unit) is the part of 8085 that does all calculations and logical decisions. It is 8-bit.
+ALU works with three registers:
+1) Accumulator (A): 8-bit; gives one operand to the ALU and stores the result.
+2) Temporary register: 8-bit; holds the second operand; not accessible to the programmer.
+3) Flag register: after the operation, the ALU sets or resets 5 flags (S, Z, AC, P, CY) according to the result.
+Functions of ALU:
+1) Arithmetic: addition (ADD, ADI, ADC), subtraction (SUB, SUI, SBB), increment (INR), decrement (DCR), BCD adjust (DAA).
+2) Logical: AND (ANA), OR (ORA), XOR (XRA), complement (CMA).
+3) Compare (CMP, CPI): compares A with a register or data and sets flags.
+4) Rotate (RLC, RRC, RAL, RAR): shifts the bits of A left or right.
+Example: ADD B means A = A + B. If A = 35H and B = CBH, the result is 00H, so Z = 1 and CY = 1.
+6M extra:
+Working: operands from A and the temp register go into the ALU, the operation is done as decoded by the instruction decoder, the result goes back to A, and the flags are updated.
+Limitation: the 8085 ALU has no multiply or divide instruction; these are done by repeated addition or subtraction in a program.
+The flags set by the ALU help in decision making with conditional jumps (JZ, JC etc).
+
+Q: [1.6] Explain the different registers of the 8085 microprocessor.
+A: Registers are small, fast storage places inside the uP. 8085 registers:
+1) Accumulator (A): 8-bit; the most important register. One operand of arithmetic/logic operations and the result are kept here. IN/OUT data also goes through A.
+2) General purpose registers B, C, D, E, H, L: 8-bit each; store data temporarily. They can be used as 16-bit pairs BC, DE and HL. HL is also used as the memory pointer (M = the memory location whose address is in HL).
+3) Flag register: 8-bit; 5 flags (S, Z, AC, P, CY) show the condition of the result.
+4) Program Counter (PC): 16-bit; holds the address of the next instruction to be fetched; incremented automatically after each fetch. After reset, PC = 0000H.
+5) Stack Pointer (SP): 16-bit; holds the address of the top of the stack (stack = part of RAM that works as LIFO). PUSH decreases SP by 2, POP increases SP by 2.
+6M extra:
+6) Instruction register: 8-bit; holds the opcode being decoded (not accessible to the programmer).
+7) Temporary register: 8-bit; holds the second operand for the ALU (not accessible).
+8) W and Z registers: 8-bit temporary registers used internally (for example during CALL and JMP); not accessible.
+9) Incrementer/decrementer address latch: 16-bit; increments or decrements PC and SP.
+PSW (Program Status Word) = Accumulator + Flag register (16-bit), used by PUSH PSW and POP PSW.
+Programmer can use: A, B, C, D, E, H, L, SP, PC (through jumps/calls) and flags (through conditional instructions).
+
+Q: [1.7] What are flags? Explain the different flags of 8085.
+A: Flags are flip-flops (1 bit each) that show the condition of the result after an arithmetic or logical operation. 8085 has an 8-bit flag register with 5 flags:
+Bit:  D7 D6 D5 D4 D3 D2 D1 D0
+Flag: S  Z  x  AC x  P  x  CY   (x = not used)
+1) Sign flag (S), D7: S = 1 if D7 of the result is 1 (negative number in signed arithmetic), else S = 0.
+2) Zero flag (Z), D6: Z = 1 if the result is zero, else Z = 0.
+3) Auxiliary carry flag (AC), D4: AC = 1 if there is a carry from D3 to D4 (lower nibble to upper nibble). Used internally for BCD (DAA instruction); there is no jump instruction for it.
+4) Parity flag (P), D2: P = 1 if the result has an even number of 1s (even parity), P = 0 for odd.
+5) Carry flag (CY), D0: CY = 1 if addition gives a carry out of D7, or subtraction needs a borrow.
+6M extra:
+Example: MVI A,35H ; MVI B,CBH ; ADD B
+  35H = 0011 0101
++ CBH = 1100 1011
+= 1 0000 0000 -> A = 00H
+Flags: S = 0, Z = 1, AC = 1 (5 + B gives a carry from D3), P = 1 (zero 1s = even), CY = 1.
+Use: conditional instructions check flags: JZ/JNZ (Z), JC/JNC (CY), JP/JM (S), JPE/JPO (P).
+Flag register + Accumulator = PSW.
+
+Q: [1.8] Explain the address bus, data bus, and control bus of 8085.
+A: Bus = a group of wires that carry the same type of signal between the uP, memory and I/O. 8085 has three buses:
+1) Address bus: 16 lines A0-A15. Unidirectional (uP to memory/I/O). Carries the address of a memory location or I/O port. 16 lines -> 2^16 = 65536 = 64 KB memory locations (0000H to FFFFH). A8-A15 are separate pins; A0-A7 are multiplexed with data on AD0-AD7.
+2) Data bus: 8 lines D0-D7 (on AD0-AD7). Bidirectional. Carries data and instructions between the uP and memory/I/O. Because the data bus is 8-bit, 8085 is called an 8-bit uP.
+3) Control bus: separate signals that control and time the operations: RD' (read), WR' (write), IO/M' (I/O or memory), ALE, S0, S1, READY, HOLD, HLDA, INTA', RESET.
+Using IO/M', RD' and WR', four control signals are made: MEMR' (memory read), MEMW' (memory write), IOR' (I/O read), IOW' (I/O write).
+6M extra:
+Demultiplexing AD0-AD7: in the first clock T1, AD0-AD7 carry the lower address and ALE = 1. An external latch (74LS373) stores this address when ALE goes low. After that, AD0-AD7 work as the data bus.
+Control signal logic:
+MEMR' = 0 when IO/M' = 0 and RD' = 0
+MEMW' = 0 when IO/M' = 0 and WR' = 0
+IOR' = 0 when IO/M' = 1 and RD' = 0
+IOW' = 0 when IO/M' = 1 and WR' = 0
+Example: to read memory 2050H, the uP puts 2050H on the address bus, makes IO/M' = 0 and RD' = 0, and memory puts the data on the data bus.
+
+Q: [1.9] What are the different addressing modes of 8085? Explain with suitable examples.
+A: Addressing mode = the way the operand (data) is given in an instruction. 8085 has 5 addressing modes:
+1) Immediate: the data is given in the instruction itself.
+   MVI A,32H (A = 32H); LXI H,2050H; ADI 05H.
+2) Register: the data is in a register; the instruction gives the register name.
+   MOV A,B (A = B); ADD C; INR D.
+3) Direct: the 16-bit address of the data is given in the instruction (8-bit port address for IN/OUT).
+   LDA 2050H (A = contents of 2050H); STA 3000H; IN 01H; OUT 02H.
+4) Register indirect: the address of the data is in a register pair; the pair works as a pointer.
+   MOV A,M (A = memory pointed by HL); LDAX B; STAX D.
+5) Implied (implicit): the operand is not written; it is understood (usually the accumulator).
+   CMA (complement A); RAL; STC; DAA.
+6M extra:
+Size: immediate - 2 or 3 bytes; register - 1 byte; direct - 3 bytes (2 for IN/OUT); register indirect - 1 byte; implied - 1 byte.
+Speed: register and implied are fastest (no memory access for data); direct is slower.
+Example using all modes: LXI H,2050H (immediate) -> MOV A,M (indirect) -> ADD B (register) -> STA 3000H (direct) -> CMA (implied).
+
+Q: [1.10] Explain immediate, register, direct, register indirect, and implied addressing modes with examples.
+A: Addressing mode tells how the uP gets the operand.
+1) Immediate addressing: the operand (8 or 16-bit data) is part of the instruction; the data comes right after the opcode in memory.
+   Example: MVI B,45H -> B = 45H (2 bytes: 06 45). LXI D,3000H -> DE = 3000H (3 bytes).
+2) Register addressing: the operand is in a register; only the register name is given. Fast, 1 byte.
+   Example: MOV C,A -> copy A to C. SUB B -> A = A - B.
+3) Direct addressing: the memory address of the operand is given directly in the instruction.
+   Example: LDA 2500H -> if memory 2500H has 7AH then A = 7AH. STA 2600H -> store A at 2600H. IN 80H -> read port 80H.
+4) Register indirect addressing: the address of the operand is in a register pair (HL, BC or DE).
+   Example: if HL = 2050H and memory 2050H = 12H, MOV A,M -> A = 12H. LDAX B -> A = memory at the address in BC. STAX D -> store A at the address in DE.
+5) Implied (implicit) addressing: the instruction works on a fixed register (accumulator or flags), so no operand is written.
+   Example: CMA -> A = NOT A. RAR -> rotate A right through carry. STC -> CY = 1. CMC -> complement CY.
+6M extra:
+Machine codes: MVI A,32H = 3E 32; MOV A,B = 78; LDA 2050H = 3A 50 20 (low byte first); MOV A,M = 7E; CMA = 2F.
+When to use: immediate for constants; register for fast operations; direct for fixed memory locations; indirect for arrays and tables (change HL to move through data); implied for operations on A or flags.
+
+Q: [1.11] Compare the 8085 registers and flags based on their functions.
+A: Registers store data and addresses; flags show the condition of the result.
+1) Meaning: a register is a group of flip-flops (8 or 16-bit) that stores data or an address. A flag is a single flip-flop (1 bit) that shows the status of a result.
+2) Size: A, B, C, D, E, H, L are 8-bit; SP and PC are 16-bit. Each flag is 1 bit; the 5 flags are in the 8-bit flag register.
+3) Number: A + 6 general purpose (B, C, D, E, H, L) + SP + PC (plus internal temp, W, Z). Flags: S, Z, AC, P, CY.
+4) How changed: registers are loaded by the programmer using MOV, MVI, LXI, LDA etc. Flags are set or reset automatically by the ALU after arithmetic/logic instructions (not by MOV or MVI).
+5) Use: registers hold operands, results, counters, pointers (HL), the stack address (SP) and the next instruction address (PC). Flags are used for decision making by conditional jump, call and return (JZ, JC, JP, JPE, CNZ, RC).
+6) Example: MVI C,05H puts 5 in register C. DCR C reduces C; when C becomes 0, Z = 1 and JNZ stops the loop.
+6M extra:
+Relation: Accumulator + flag register = PSW (Program Status Word), saved by PUSH PSW and restored by POP PSW.
+Purpose of each register: A - ALU operand and result; B, C, D, E - data and counters; H, L - memory pointer; SP - stack top; PC - next instruction.
+Purpose of each flag: S - sign of result; Z - zero result; AC - BCD carry from D3; P - even parity; CY - carry or borrow.
+Note: INX and DCX do not change any flag; INR and DCR change all flags except CY.
+
+Q: [1.12] Draw the block diagram of 8085 and explain the function of each major block.
+A: The 8085 block diagram has these major blocks, joined by an 8-bit internal data bus:
+1) Arithmetic group: ALU + Accumulator + Temporary register + Flag register. The ALU does arithmetic and logic; A holds the operand and result; flags show the condition of the result.
+2) Register array: B, C, D, E, H, L (general purpose, pairs BC, DE, HL), W, Z (temporary), SP (stack pointer, 16-bit), PC (program counter, 16-bit), incrementer/decrementer address latch.
+3) Instruction register and decoder: the opcode is stored in IR; the decoder decodes it and tells the timing and control unit what to do.
+4) Timing and control unit: gives clock, control signals (RD', WR', ALE, IO/M') and status signals (S0, S1); accepts READY, HOLD, RESET IN'; gives HLDA, RESET OUT, CLK OUT.
+5) Interrupt control: accepts TRAP, RST 7.5, RST 6.5, RST 5.5, INTR and gives INTA'.
+6) Serial I/O control: SID and SOD lines for serial data transfer.
+6M extra:
+7) Address buffer: 8-bit unidirectional buffer; sends A15-A8.
+8) Address/data buffer: 8-bit bidirectional buffer for AD7-AD0 (lower address first, then data).
+Working in short: PC gives the address -> address buffers -> memory -> opcode comes on the data bus -> instruction register -> decoder -> control unit -> ALU/registers execute -> result in A or registers, flags updated.
+How to draw: a central 8-bit internal bus; interrupt control and serial I/O control on top; ALU group on the left; register array on the right; IR, decoder and timing-control unit at the bottom; address buffers at the bottom right going to A15-A8 and AD7-AD0.
+
+# ===== UNIT 2: Instruction Set =====
+
+Q: [2.1] What is an instruction set? Explain its importance in 8085.
+A: Instruction: a binary command given to the uP to do one particular task, for example MOV A,B or ADD C.
+Instruction set: the complete list of all instructions that a uP can understand and execute. It is fixed by the manufacturer when the uP is designed.
+8085 instruction set: 74 instructions (mnemonics) and 246 opcodes (machine codes).
+Each instruction has two parts: Opcode (what to do) + Operand (on which data). Example: MVI A,32H -> opcode MVI A, operand 32H.
+Importance:
+1) It defines what the uP can do; the programmer can use only these instructions.
+2) All programs are written using these instructions (in assembly language).
+3) Each mnemonic has a fixed hex opcode, which the assembler (or the programmer) converts to machine code.
+4) Choosing the right instruction makes the program shorter and faster (for example INR A is 1 byte, ADI 01H is 2 bytes).
+5) It gives data transfer, arithmetic, logic, branching and control operations needed for any task.
+6M extra:
+Classification by function: data transfer, arithmetic, logical, branching, machine control.
+Classification by size: 1-byte (MOV A,B), 2-byte (MVI A,32H), 3-byte (LDA 2050H).
+Every instruction takes a fixed number of machine cycles and T-states, which is used to calculate delays.
+The instruction set is fixed for a processor, so a program written for 8085 runs on any 8085 system.
+
+Q: [2.2] Explain the classification of 8085 instructions.
+A: 8085 instructions are classified in two ways.
+A) By function (5 groups):
+1) Data transfer: copy data from source to destination without changing it. MOV, MVI, LXI, LDA, STA, LHLD, SHLD, LDAX, STAX, XCHG, IN, OUT. Flags are not affected.
+2) Arithmetic: ADD, ADC, ADI, ACI, SUB, SBB, SUI, SBI, INR, DCR, INX, DCX, DAD, DAA. Flags are affected.
+3) Logical: ANA, ANI, ORA, ORI, XRA, XRI, CMP, CPI, RLC, RRC, RAL, RAR, CMA, CMC, STC.
+4) Branching: change the sequence of the program. JMP, JC, JNC, JZ, JNZ, JP, JM, JPE, JPO, CALL (and conditional calls), RET (and conditional returns), RST 0-7, PCHL.
+5) Machine control / stack: HLT, NOP, EI, DI, SIM, RIM, PUSH, POP, SPHL, XTHL.
+B) By size (word length):
+1) 1-byte: only the opcode. MOV A,B (78H), ADD C, CMA, HLT.
+2) 2-byte: opcode + 8-bit data or port address. MVI A,32H (3E 32), ADI 05H, IN 01H.
+3) 3-byte: opcode + 16-bit data or address (low byte first). LXI H,2050H (21 50 20), LDA, STA, JMP, CALL.
+6M extra:
+Short examples: MOV C,A (data transfer); ADD B (arithmetic); ANA C (logical); JNZ 2005H (branching); HLT (machine control).
+Total: 74 instructions, 246 opcodes.
+1-byte instructions need 1 memory read, 2-byte need 2, 3-byte need 3, so bigger instructions take more time.
+
+Q: [2.3] Explain data transfer instructions of 8085 with suitable examples.
+A: Data transfer instructions copy data from a source to a destination. The source data does not change. No flag is affected.
+1) MOV Rd,Rs: copy register to register. MOV A,B -> A = B.
+   MOV R,M: copy memory (address in HL) to a register. MOV C,M.
+   MOV M,R: copy a register to memory. MOV M,A.
+2) MVI R,data: load 8-bit data. MVI B,25H -> B = 25H. MVI M,10H -> memory (HL) = 10H.
+3) LXI Rp,data16: load 16-bit data in a pair. LXI H,2050H -> H = 20H, L = 50H.
+4) LDA addr: A = memory[addr]. LDA 2050H.
+   STA addr: memory[addr] = A. STA 3000H.
+5) LDAX Rp: A = memory at the address in BC or DE. LDAX B.
+   STAX Rp: store A at the address in BC or DE. STAX D.
+6) LHLD addr: L = memory[addr], H = memory[addr+1]. LHLD 2050H.
+   SHLD addr: memory[addr] = L, memory[addr+1] = H.
+6M extra:
+7) XCHG: exchange HL with DE.
+8) IN port: A = data from an input port. IN 01H.
+   OUT port: send A to an output port. OUT 02H.
+9) PUSH Rp / POP Rp: copy a register pair to/from the stack. PUSH B, POP H.
+Example: copy a byte from 2050H to 3050H:
+LDA 2050H
+STA 3050H
+HLT
+
+Q: [2.4] Explain the arithmetic instructions of 8085 with suitable examples.
+A: Arithmetic instructions do addition, subtraction, increment and decrement. The result usually goes to A. Flags are affected (with some exceptions).
+1) ADD R/M: A = A + R (or memory). ADD B.
+2) ADC R/M: A = A + R + CY. ADC C.
+3) ADI data: A = A + data. ADI 05H.
+4) ACI data: A = A + data + CY.
+5) SUB R/M: A = A - R. SUB B.
+6) SBB R/M: A = A - R - CY (subtract with borrow).
+7) SUI data: A = A - data. SUI 10H. SBI data: A = A - data - CY.
+8) INR R/M: R = R + 1. INR C. Affects all flags except CY.
+9) DCR R/M: R = R - 1. DCR B. Affects all flags except CY.
+10) INX Rp: Rp = Rp + 1 (16-bit). INX H. No flag affected.
+11) DCX Rp: Rp = Rp - 1. DCX D. No flag affected.
+12) DAD Rp: HL = HL + Rp (16-bit). DAD B. Only CY affected.
+13) DAA: decimal adjust A after BCD addition.
+6M extra:
+Example: A = 25H, B = 12H. ADD B -> A = 37H, CY = 0, Z = 0.
+Example: A = 05H. SUI 07H -> A = FEH (2's complement of 2), CY = 1 (borrow), S = 1.
+Example BCD: A = 38H, ADI 45H -> 7DH; DAA -> 83H (BCD 38 + 45 = 83).
+Subtraction is done inside the ALU using 2's complement addition.
+
+Q: [2.5] Explain the logical instructions of 8085 with suitable examples.
+A: Logical instructions do bit-by-bit logical operations, compare and rotate. The accumulator is one operand and the result goes to A (except compare).
+1) ANA R/M: A = A AND R. ANA B. CY = 0, AC = 1.
+   ANI data: A = A AND data. ANI 0FH (clears the upper nibble).
+2) ORA R/M: A = A OR R. ORI data. CY = 0, AC = 0.
+3) XRA R/M: A = A XOR R. XRI data. XRA A makes A = 00H.
+4) CMP R/M: compares A with R (does A - R inside, A is not changed).
+   A < R -> CY = 1; A = R -> Z = 1; A > R -> CY = 0 and Z = 0.
+   CPI data: compare A with data.
+5) Rotate (only A):
+   RLC: rotate left; D7 goes to D0 and to CY.
+   RRC: rotate right; D0 goes to D7 and to CY.
+   RAL: rotate left through carry (D7 -> CY, CY -> D0).
+   RAR: rotate right through carry (D0 -> CY, CY -> D7).
+6) CMA: A = NOT A (1's complement). No flag affected.
+7) CMC: complement carry. STC: set carry (CY = 1).
+6M extra:
+Example: A = 3CH (0011 1100), B = 0FH (0000 1111):
+ANA B -> 0CH; ORA B -> 3FH; XRA B -> 33H.
+Example RLC: A = 85H (1000 0101) -> RLC -> 0BH (0000 1011), CY = 1.
+Uses: ANI to clear (mask) bits, ORI to set bits, XRI to complement bits, CMP to compare numbers, RLC/RAL to multiply by 2.
+
+Q: [2.6] Explain the branching instructions of 8085 with suitable examples.
+A: Branching instructions change the normal sequence of the program by loading a new address in PC.
+1) Jump instructions (3 bytes):
+   JMP addr: unconditional jump. JMP 2000H.
+   Conditional jumps (jump only if the condition is true):
+   JC (CY = 1), JNC (CY = 0), JZ (Z = 1), JNZ (Z = 0), JP (S = 0, plus), JM (S = 1, minus), JPE (P = 1, even parity), JPO (P = 0, odd parity).
+2) Call instructions (subroutine):
+   CALL addr: saves the return address (PC) on the stack and jumps to the subroutine. CALL 3000H.
+   Conditional calls: CC, CNC, CZ, CNZ, CP, CM, CPE, CPO.
+3) Return instructions:
+   RET: takes the return address back from the stack into PC.
+   Conditional returns: RC, RNC, RZ, RNZ, RP, RM, RPE, RPO.
+4) Restart: RST 0 to RST 7 - 1-byte CALL to address n x 8 (RST 1 -> 0008H).
+5) PCHL: PC = HL (jump to the address in HL).
+6M extra:
+Example (count down from 5):
+      MVI C,05H
+LOOP: DCR C
+      JNZ LOOP
+      HLT
+JNZ repeats LOOP until C = 0 (Z = 1).
+Difference: JMP only changes PC; CALL also saves the return address on the stack so that RET can come back.
+
+Q: [2.7] What is an instruction format? Explain the different instruction formats of 8085.
+A: Instruction format = how the bytes of an instruction are arranged. Every instruction has an opcode (operation) and may have an operand (data or address). By length (word size), 8085 has 3 formats:
+1) One-byte instruction: only the opcode; the operand is a register or implied. Uses 1 memory location.
+   MOV A,B -> 78H; ADD C -> 81H; CMA -> 2FH; HLT -> 76H.
+2) Two-byte instruction: byte 1 = opcode, byte 2 = 8-bit data or port address. Uses 2 memory locations.
+   MVI A,32H -> 3E 32; ADI 05H -> C6 05; IN 01H -> DB 01; OUT 02H -> D3 02.
+3) Three-byte instruction: byte 1 = opcode, byte 2 = lower byte, byte 3 = higher byte of 16-bit data or address. Uses 3 memory locations.
+   LXI H,2050H -> 21 50 20; LDA 2050H -> 3A 50 20; JMP 2000H -> C3 00 20; CALL 3000H -> CD 00 30.
+Note: 16-bit data is stored low byte first.
+6M extra:
+Program stored in memory from 2000H:
+2000: 3E  MVI A,32H
+2001: 32
+2002: 3A  LDA 2050H
+2003: 50
+2004: 20
+2005: 47  MOV B,A
+2006: 76  HLT
+Opcode bits inside one byte: MOV Rd,Rs = 01 DDD SSS; MVI R = 00 DDD 110. Register codes: B 000, C 001, D 010, E 011, H 100, L 101, M 110, A 111.
+
+Q: [2.8] What is an opcode? Explain the role of opcode in an 8085 instruction.
+A: Opcode (operation code) is the part of an instruction that tells the uP which operation to perform. It is the first byte of every 8085 instruction.
+Instruction = Opcode + Operand. Example: MVI A,32H -> opcode = MVI A (3EH), operand = 32H.
+Role of opcode:
+1) Tells the operation: add, move, jump, compare etc.
+2) Tells the registers used: MOV A,B (78H) and MOV B,A (47H) have different opcodes.
+3) Tells the addressing mode and instruction length (1, 2 or 3 bytes), so the uP knows how many more bytes to read.
+4) In the opcode fetch cycle, the uP reads it into the instruction register; the decoder decodes it and the timing and control unit gives signals to execute it.
+5) Each mnemonic has a unique hex opcode; 8085 has 246 opcodes.
+Examples: MOV A,B = 78H; ADD B = 80H; SUB B = 90H; INR A = 3CH; LDA = 3AH; STA = 32H; JMP = C3H; HLT = 76H.
+6M extra:
+Opcode fetch machine cycle: 4 T-states (6 for some instructions). T1 - PC address sent out, ALE = 1; T2 - RD' = 0, opcode comes on the data bus; T3 - opcode goes into IR; T4 - decoding.
+Operand: the data on which the operation is done - a register (MOV A,B), 8-bit data (MVI A,32H), 16-bit data or address (LXI H,2050H), or implied (CMA).
+Mnemonic: the short English-like name of an opcode (MOV, ADD) used in assembly language; the assembler converts it to the opcode.
+
+Q: [2.9] Write an 8085 assembly language program to add two 8-bit numbers.
+A: Aim: add two 8-bit numbers at 2050H and 2051H; store the sum at 2052H and the carry at 2053H.
+Algorithm: 1) Point HL to 2050H. 2) Load the first number in A. 3) Add the second number. 4) If there is a carry, C = 01H, else C = 00H. 5) Store sum and carry. 6) Stop.
+Program:
+      LXI H,2050H ;HL = 2050H
+      MOV A,M     ;A = 1st num
+      INX H       ;HL = 2051H
+      ADD M       ;A = A + 2nd
+      MVI C,00H   ;carry = 0
+      JNC SKIP    ;no carry
+      INR C       ;carry = 1
+SKIP: INX H       ;HL = 2052H
+      MOV M,A     ;store sum
+      INX H       ;HL = 2053H
+      MOV M,C     ;store carry
+      HLT         ;stop
+Example 1: 2050H = 49H, 2051H = 56H -> 2052H = 9FH, 2053H = 00H.
+Example 2: 2050H = F5H, 2051H = 1AH -> 2052H = 0FH, 2053H = 01H.
+6M extra:
+Flowchart: Start -> HL = 2050H -> A = M -> HL + 1 -> A = A + M -> C = 0 -> Carry? Yes: C = 1 -> store sum and carry -> Stop.
+MVI does not change flags, so JNC still checks the carry from ADD.
+Short version (without carry):
+LDA 2050H
+MOV B,A
+LDA 2051H
+ADD B
+STA 2052H
+HLT
+
+Q: [2.10] Write an 8085 assembly language program to subtract two 8-bit numbers.
+A: Aim: subtract the number at 2051H from the number at 2050H; store the result at 2052H and the borrow at 2053H.
+Program:
+      LXI H,2050H ;HL = 2050H
+      MOV A,M     ;A = 1st num
+      INX H       ;HL = 2051H
+      SUB M       ;A = A - 2nd
+      MVI C,00H   ;borrow = 0
+      JNC SKIP    ;no borrow
+      INR C       ;borrow = 1
+SKIP: INX H       ;HL = 2052H
+      MOV M,A     ;store result
+      INX H       ;HL = 2053H
+      MOV M,C     ;store borrow
+      HLT
+Example 1: 2050H = 9AH, 2051H = 45H -> 2052H = 55H, 2053H = 00H.
+Example 2: 2050H = 20H, 2051H = 30H -> 2052H = F0H (2's complement of 10H), 2053H = 01H.
+6M extra:
+Algorithm: 1) HL = 2050H. 2) A = first number. 3) Subtract the second number (SUB uses 2's complement addition). 4) If CY = 1 the result is negative, so store borrow = 01H. 5) Store result and borrow. 6) Stop.
+To store the magnitude when borrow = 1: add CMA and INR A after INR C (2's complement of the result). Example: F0H -> 10H.
+Short version: LDA 2051H, MOV B,A, LDA 2050H, SUB B, STA 2052H, HLT.
+
+Q: [2.11] Explain the basic concepts of assembly language programming in 8085.
+A: Assembly language: a low-level programming language that uses mnemonics (short English-like words) like MOV, ADD, JMP instead of binary codes.
+Levels of language:
+1) Machine language: binary/hex codes (3E 32). Understood directly by the uP but hard for humans.
+2) Assembly language: mnemonics (MVI A,32H). Easy to read; converted to machine code by an assembler (or by hand using the opcode table).
+3) High level language: C, Python - need a compiler.
+Format of an assembly statement (4 fields):
+Label:  Opcode  Operand  ;Comment
+LOOP:   DCR     C        ;decrease counter
+1) Label: a name for an address, used in jumps (optional).
+2) Opcode (mnemonic): the operation.
+3) Operand: data, register or address.
+4) Comment: starts with ";", explains the line, ignored by the assembler.
+Basic concepts: registers and memory hold data; counters and loops (DCR + JNZ); pointers (HL); subroutines (CALL/RET) and the stack; flags for decisions; program ends with HLT.
+6M extra:
+Assembler directives (instructions to the assembler, not to the uP): ORG 2000H (start address), DB (define byte), DW (define word), EQU (name for a constant), END (end of program).
+Advantages: fast execution, less memory, direct control of hardware. Disadvantages: machine dependent, long programs, hard to debug.
+Example:
+ORG 2000H
+MVI A,05H
+MVI B,03H
+ADD B
+STA 2050H
+HLT
+END
+
+Q: [2.12] What are interrupts in 8085? Explain the different types of hardware interrupts and their priority.
+A: Interrupt: a signal from an external device (or an instruction) that makes the uP stop its current program, run a special routine (ISR - interrupt service routine) and then come back to the main program.
+8085 has 5 hardware interrupts:
+1) TRAP (pin 6): non-maskable, highest priority, edge and level triggered, vectored, address 0024H. Used for emergencies like power failure.
+2) RST 7.5 (pin 7): maskable, rising edge triggered, vectored, address 003CH.
+3) RST 6.5 (pin 8): maskable, level triggered, vectored, address 0034H.
+4) RST 5.5 (pin 9): maskable, level triggered, vectored, address 002CH.
+5) INTR (pin 10): maskable, level triggered, non-vectored, lowest priority. The uP gives INTA' and the device sends an RST n or CALL instruction on the data bus.
+Priority (high to low): TRAP > RST 7.5 > RST 6.5 > RST 5.5 > INTR.
+6M extra:
+Software interrupts: RST 0 to RST 7 instructions; vector address = n x 8 (RST 0 = 0000H, RST 1 = 0008H ... RST 7 = 0038H).
+Control instructions: EI (enable), DI (disable), SIM (set mask for RST 7.5, 6.5, 5.5), RIM (read mask and pending interrupts).
+Vector address of RST x.5 = x.5 x 8: RST 5.5 -> 44 = 002CH; RST 6.5 -> 52 = 0034H; RST 7.5 -> 60 = 003CH; TRAP (4.5) -> 36 = 0024H.
+
+# ===== UNIT 3: Interfacing Techniques =====
+
+Q: [3.1] What is memory interfacing? Explain the need for memory interfacing in 8085.
+A: Memory interfacing means connecting memory chips (ROM, RAM) to the 8085 so that the uP can read from and write to every memory location correctly.
+Need for memory interfacing:
+1) 8085 has no internal memory; the program and data must be kept in external ROM/RAM.
+2) Every memory location must get a unique address (address decoding), so that only the selected chip responds.
+3) The 8085 lower address is multiplexed with data (AD0-AD7), so it must be separated using ALE and a latch.
+4) Proper control signals MEMR' and MEMW' must be given to the memory.
+5) Timing of uP and memory must match; slow memory uses READY to add wait states.
+Steps of interfacing:
+1) Demultiplex AD0-AD7 using a 74LS373 latch and ALE.
+2) Connect the lower address lines to the memory address pins (A0-A10 for a 2 KB chip).
+3) Use the remaining higher address lines in a decoder (74LS138 or gates) to make Chip Select (CS').
+4) Connect D0-D7 to the data bus.
+5) Connect MEMR' to OE' (read) and MEMW' to WE' (write, RAM only).
+6M extra:
+Memory chip signals: address lines (n lines = 2^n locations), data lines, CS', OE' (read), WE' (write).
+Decoding types: absolute (full) decoding - all higher address lines are used, each location has only one address. Partial (linear) decoding - some lines are not used, fewer gates, but the same memory appears at more than one address (fold-back).
+Control signals: MEMR' = IO/M' OR RD' (0 only when IO/M' = 0 and RD' = 0); MEMW' = IO/M' OR WR'.
+
+Q: [3.2] Differentiate between RAM and ROM.
+A: 1) Full form: RAM - Random Access Memory. ROM - Read Only Memory.
+2) Operation: RAM - both read and write. ROM - only read (in normal use).
+3) Volatility: RAM is volatile (data is lost when power goes). ROM is non-volatile (data stays).
+4) Use: RAM stores temporary data, variables, stack and user programs. ROM stores permanent programs like the monitor program, BIOS and boot code.
+5) Control signals: RAM needs MEMR' (to OE') and MEMW' (to WE'). ROM needs only MEMR' (to OE').
+6) Speed and cost: RAM is fast to write and costlier per bit. ROM is cheaper for fixed data.
+7) Types: RAM - SRAM (6116, flip-flops, fast, no refresh) and DRAM (capacitors, needs refresh). ROM - Mask ROM, PROM, EPROM (2716, 2732, erased by UV light), EEPROM (erased electrically), Flash.
+8) In an 8085 system: ROM is placed from 0000H because after reset PC = 0000H; RAM is placed at other addresses (for example 2000H).
+6M extra:
+Example chips: 6116 = 2K x 8 SRAM (11 address lines); 2732 = 4K x 8 EPROM (12 address lines).
+In both, any location can be reached in the same time (random access); the name RAM is used for read/write memory.
+Writing in ROM: Mask ROM - only at the factory; PROM - once by the user; EPROM/EEPROM/Flash - can be erased and written again many times.
+
+Q: [3.3] Explain the basic concept of RAM interfacing with 8085.
+A: RAM interfacing means connecting a read/write memory chip to the 8085 so that the uP can read and write data.
+Example: interface a 2K x 8 RAM (6116) at address 8000H to 87FFH.
+1) 2K = 2048 = 2^11 locations, so 11 address lines A0-A10 go to the RAM address pins.
+2) Data lines D0-D7 of the RAM go to the data bus (AD0-AD7 of 8085).
+3) Lower address A0-A7 comes from the 74LS373 latch (enabled by ALE); A8-A10 come directly from the 8085.
+4) Remaining lines A11-A15 select the chip: for 8000H, A15 = 1 and A14 = A13 = A12 = A11 = 0. These are decoded using gates or 74LS138 to make CS' = 0 only for this address range.
+5) Control: MEMR' -> OE' (output enable) for read; MEMW' -> WE' (write enable) for write.
+Address map:
+A15 A14 A13 A12 A11 | A10 ... A0
+ 1   0   0   0   0  | 000 ... 0 = 8000H (first)
+ 1   0   0   0   0  | 111 ... 1 = 87FFH (last)
+6M extra:
+Read: uP puts the address, IO/M' = 0, RD' = 0 -> MEMR' = 0 -> RAM puts data on the data bus.
+Write: uP puts the address and data, WR' = 0 -> MEMW' = 0 -> data is written in the RAM.
+Diagram: 8085 -> 74LS373 latch (ALE) -> A0-A7; A8-A10 direct; A11-A15 -> decoder -> CS'; RD' + IO/M' -> MEMR' -> OE'; WR' + IO/M' -> MEMW' -> WE'; AD0-AD7 <-> D0-D7.
+RAM is used for the stack, data and user programs.
+
+Q: [3.4] Explain the basic concept of ROM interfacing with 8085.
+A: ROM (EPROM) interfacing means connecting a read-only memory chip (for example 2732, 4K x 8 EPROM) to the 8085 so that the uP can read the program/data from it.
+Example: interface a 4K x 8 EPROM at 0000H to 0FFFH (ROM must start at 0000H because after reset PC = 0000H).
+1) 4K = 4096 = 2^12 locations, so 12 address lines A0-A11 go to the EPROM.
+2) D0-D7 of the EPROM go to the data bus.
+3) A0-A7 come from the 74LS373 latch (ALE); A8-A11 directly from the 8085.
+4) A12-A15 = 0000 select the chip: the decoder/gates make CS' = 0 when A15 = A14 = A13 = A12 = 0.
+5) Control: only MEMR' is connected to OE'. There is no write signal (ROM is read only).
+Address map:
+A15-A12 = 0000, A11-A0 = 0000 0000 0000 -> 0000H (first)
+A15-A12 = 0000, A11-A0 = 1111 1111 1111 -> 0FFFH (last)
+6M extra:
+Read: uP sends the address, IO/M' = 0, RD' = 0 -> MEMR' = 0 and CS' = 0 -> EPROM puts data on the data bus -> uP reads it.
+If the EPROM is slow, READY is used to add wait states.
+ROM stores the monitor program, boot code and fixed tables (like 7-segment codes).
+Difference from RAM interfacing: no WE'/MEMW' connection, and the ROM is placed at 0000H.
+
+Q: [3.5] What is I/O interfacing? Explain its importance in a microprocessor system.
+A: I/O interfacing means connecting input devices (switches, keyboard, sensors) and output devices (LEDs, display, motor, printer) to the uP through ports, so that data can be transferred.
+Importance:
+1) A uP is useless without I/O - it must get data from outside and give out results.
+2) I/O devices are slower than the uP; interface circuits (buffers, latches, handshaking) match the speed.
+3) Signal levels and data formats of devices are different (analog, serial, high current); interface circuits convert them.
+4) Each device needs a unique port address (address decoding) so that only one device is active at a time.
+5) Output data must be latched (held) because the data bus changes quickly; input data must go through tri-state buffers so it does not disturb the bus.
+Two methods:
+1) I/O mapped I/O (peripheral mapped): 8-bit port address (256 input + 256 output ports), IN/OUT instructions, IO/M' = 1, uses IOR' and IOW'.
+2) Memory mapped I/O: the device gets a 16-bit memory address; all memory instructions (MOV, LDA, STA) can be used; IO/M' = 0, uses MEMR'/MEMW'; it reduces the memory space.
+6M extra:
+Simple input port: 74LS244 tri-state buffer, enabled by decoded port address + IOR'. IN 01H reads switches.
+Simple output port: 74LS373/374 latch, enabled by decoded port address + IOW'. OUT 02H lights LEDs.
+Programmable interface chips make it easier: 8255 (parallel I/O), 8251 (serial), 8279 (keyboard/display), 8253 (timer).
+Data transfer methods: programmed I/O (polling), interrupt driven I/O, DMA (HOLD/HLDA).
+
+Q: [3.6] What is the 8255 Programmable Peripheral Interface (PPI)? Explain its features.
+A: 8255 PPI (Programmable Peripheral Interface) is an Intel general purpose, programmable parallel I/O chip used to connect I/O devices to the 8085. How it works is set by writing a control word into it.
+Features:
+1) 40-pin IC, +5V supply, TTL compatible.
+2) 24 programmable I/O lines in three 8-bit ports: Port A, Port B, Port C.
+3) Port C can be used as two 4-bit ports: PC upper (PC7-PC4) and PC lower (PC3-PC0).
+4) Ports are in two groups: Group A = Port A + PC upper; Group B = Port B + PC lower.
+5) Two main modes: BSR mode (bit set/reset of Port C) and I/O mode.
+6) I/O mode has 3 modes: Mode 0 (simple I/O), Mode 1 (strobed/handshake I/O), Mode 2 (bidirectional, only Port A).
+7) Each port can be made input or output by software (control word).
+8) Port C lines give handshake and interrupt signals in mode 1 and mode 2.
+9) Connects directly to the 8085 data bus; selected by CS', A1, A0.
+6M extra:
+Port selection: A1 A0 = 00 Port A, 01 Port B, 10 Port C, 11 Control register.
+Control word (I/O mode): D7 = 1, D6 D5 = Group A mode, D4 = Port A (1 in / 0 out), D3 = PC upper, D2 = Group B mode, D1 = Port B, D0 = PC lower.
+Example: 80H = all ports output in mode 0; 9BH = all ports input in mode 0.
+Uses: interfacing keyboard, 7-segment display, LEDs, ADC, DAC, printer, stepper motor.
+
+Q: [3.7] Draw and explain the block diagram/pin configuration of 8255 PPI.
+A: Block diagram of 8255 has these blocks:
+1) Data bus buffer: 8-bit, bidirectional, tri-state buffer; connects D0-D7 of 8255 to the system data bus. Data and control words pass through it.
+2) Read/Write control logic: takes RD', WR', A0, A1, CS', RESET from the uP and controls all internal operations.
+3) Group A control: controls Port A and Port C upper (PC7-PC4) as per the control word.
+4) Group B control: controls Port B and Port C lower (PC3-PC0).
+5) Port A: 8-bit, input or output (mode 0, 1, 2).
+6) Port B: 8-bit, input or output (mode 0, 1).
+7) Port C: 8-bit, split into two 4-bit ports; used for I/O, handshake signals, or bit set/reset.
+Pin configuration (40 pins):
+PA0-PA7, PB0-PB7, PC0-PC7 - port lines (24)
+D0-D7 - data bus (8)
+RD' - read; WR' - write; CS' - chip select (active low)
+A0, A1 - port select
+RESET - clears the control register, all ports become input
+Vcc (+5V), GND
+Selection table (CS' = 0):
+A1 A0 = 00 -> Port A; 01 -> Port B; 10 -> Port C; 11 -> Control register (write only).
+6M extra:
+Pin numbers: 1-4 PA3-PA0, 5 RD', 6 CS', 7 GND, 8 A1, 9 A0, 10-13 PC7-PC4, 14-17 PC0-PC3, 18-25 PB0-PB7, 26 Vcc, 27-34 D7-D0, 35 RESET, 36 WR', 37-40 PA7-PA4.
+How to draw: data bus buffer on the left joined to an internal 8-bit bus; read/write control logic below it with RD', WR', A1, A0, RESET, CS'; Group A control and Group B control in the middle; Port A, PC upper, PC lower, Port B on the right.
+Operation: CS' = 0 and A1 A0 select the port; RD' = 0 reads the port onto the data bus; WR' = 0 writes the data bus into the port or control register.
+Pin count: 24 port + 8 data + 6 control (RD', WR', CS', A0, A1, RESET) + 2 power = 40.
+
+Q: [3.8] Explain the modes of operation of 8255 PPI.
+A: 8255 works in two main modes, chosen by bit D7 of the control word:
+A) BSR mode (Bit Set/Reset), D7 = 0:
+- Only for Port C. Any single bit PC0-PC7 can be set (1) or reset (0) without changing the other bits.
+- Control word: D7 = 0, D6-D4 = 000 (not used), D3 D2 D1 = bit number, D0 = 1 set / 0 reset.
+- Example: 0FH = set PC7; 0EH = reset PC7; 01H = set PC0.
+B) I/O mode, D7 = 1:
+1) Mode 0 - Simple input/output: Port A, Port B, PC upper and PC lower can each be input or output. No handshaking. Outputs are latched, inputs are not. Used for LEDs, switches, 7-segment displays.
+2) Mode 1 - Strobed (handshake) I/O: Port A and Port B work as input or output with handshaking. Port C lines become handshake signals: for input - STB', IBF, INTR; for output - OBF', ACK', INTR. Used for printers, keyboards with strobe, interrupt driven I/O.
+3) Mode 2 - Bidirectional: only Port A; the same port can send and receive data with handshaking. PC3-PC7 give the handshake signals (INTRA, STBA', IBFA, ACKA', OBFA'). Port B can be in mode 0 or 1.
+6M extra:
+I/O control word: D7 = 1 | D6 D5 = Group A mode (00 = mode 0, 01 = mode 1, 1x = mode 2) | D4 = Port A | D3 = PC upper | D2 = Group B mode (0 or 1) | D1 = Port B | D0 = PC lower. (1 = input, 0 = output)
+Examples: 80H - all output, mode 0; 90H - Port A input, others output (mode 0); 82H - Port B input, others output.
+In mode 1, Port A uses PC3, PC4, PC5 (input) or PC3, PC6, PC7 (output); Port B uses PC0, PC1, PC2.
+
+Q: [3.9] Explain how 8255 is interfaced with the 8085 microprocessor.
+A: 8255 is connected to the 8085 as an I/O mapped device (used with IN/OUT instructions).
+Connections:
+1) Data bus: D0-D7 of 8255 <-> AD0-AD7 of 8085.
+2) Port select: A0, A1 of 8255 <- A0, A1 of 8085 (from the 74LS373 latch, demultiplexed using ALE).
+3) Chip select: CS' <- output of the address decoder (A2-A7 decoded using gates or 74LS138).
+4) RD' <- IOR' (made from RD' and IO/M' = 1). WR' <- IOW' (made from WR' and IO/M' = 1).
+5) RESET <- RESET OUT of 8085.
+6) Vcc = +5V, GND.
+Example address: if CS' = 0 when A7 = 1 and A6-A2 = 0:
+Port A = 80H, Port B = 81H, Port C = 82H, Control register = 83H.
+Program to make all ports output and send 55H to Port A:
+MVI A,80H ;control word
+OUT 83H   ;to control reg
+MVI A,55H ;data
+OUT 80H   ;to Port A
+HLT
+6M extra:
+Program to read switches on Port A and show them on LEDs at Port B:
+      MVI A,90H ;PA in, PB out
+      OUT 83H
+LOOP: IN 80H    ;read switches
+      OUT 81H   ;show on LEDs
+      JMP LOOP
+Diagram: 8085 -> 74LS373 (ALE) -> A0, A1; A2-A7 -> decoder -> CS'; IO/M', RD', WR' -> logic gates -> IOR', IOW' -> RD', WR' of 8255; Ports A, B, C go to the devices.
+Memory mapped interfacing is also possible (16-bit address, use STA/LDA instead of OUT/IN).
+
+Q: [3.10] Explain the interfacing of a keyboard with 8085 using 8255.
+A: A keyboard is an input device. A few keys can be connected directly to port lines; more keys are connected as a matrix to save lines (4x4 matrix = 16 keys using only 8 lines).
+Hardware (4x4 matrix with 8255):
+1) Rows R0-R3 -> Port C lower (PC0-PC3), set as output.
+2) Columns C0-C3 -> Port A (PA0-PA3), set as input, with pull-up resistors (normally 1).
+3) Control word 90H (Port A input, Port B and Port C output, mode 0).
+4) Pressing a key connects one row to one column.
+Steps (software):
+1) Check all keys are released: make all rows 0 and read the columns; all 1s means no key is pressed.
+2) Debounce: wait 10-20 ms (key contacts bounce).
+3) Wait for a key press: read the columns until any column becomes 0.
+4) Debounce again (20 ms delay) and read again to confirm.
+5) Find the key: make one row 0 at a time and read the columns; the row that gives a 0 column has the key.
+6) Key code = row number x 4 + column number; use a look-up table to get the key value.
+6M extra:
+Key bounce: mechanical contacts vibrate for 10-20 ms and give many pulses; this is removed by a software delay or by hardware (RC circuit, SR flip-flop).
+Part of the program (wait for a key press):
+      MVI A,90H  ;PA in, PC out
+      OUT 83H
+      MVI A,00H  ;all rows = 0
+      OUT 82H
+WAIT: IN 80H     ;read columns
+      ANI 0FH    ;only PA0-PA3
+      CPI 0FH    ;0FH = no key
+      JZ WAIT
+      CALL DELAY ;20 ms debounce
+Dedicated chip: 8279 keyboard/display controller does scanning and debouncing in hardware.
+
+Q: [3.11] Explain the interfacing of a display device with 8085 using 8255.
+A: The common display used with 8085 is the seven-segment LED display (segments a, b, c, d, e, f, g and dp).
+Types:
+1) Common cathode (CC): all cathodes to ground; a segment is ON with logic 1.
+2) Common anode (CA): all anodes to +5V; a segment is ON with logic 0.
+Hardware (with 8255):
+1) Port A (output) -> segment lines a-g, dp through current limiting resistors (330 ohm) and a driver (74LS244 or transistors).
+2) For more digits, Port B (output) -> digit select transistors (multiplexing).
+3) Control word 80H (all ports output, mode 0).
+Working: the uP sends the 7-segment code of the digit to Port A. Codes for CC (D0 = a ... D6 = g): 0 = 3FH, 1 = 06H, 2 = 5BH, 3 = 4FH, 4 = 66H, 5 = 6DH, 6 = 7DH, 7 = 07H, 8 = 7FH, 9 = 6FH.
+Program to show "5" on a CC display:
+MVI A,80H ;all ports output
+OUT 83H
+MVI A,6DH ;code of 5
+OUT 80H   ;to Port A
+HLT
+6M extra:
+Multiplexing: all digits share the segment lines (Port A); Port B turns ON one digit at a time. Each digit is shown for about 1-2 ms and the cycle repeats quickly; due to persistence of vision all digits look ON together. This saves port lines.
+CA codes are the complement of CC codes (0 = C0H, 1 = F9H, ...).
+Other displays: 16x2 LCD (data on Port A; RS, RW, E on Port C). The 8279 chip can also refresh displays in hardware.
+
+Q: [3.12] Explain the basic concepts of analog and digital interfacing with 8085.
+A: Real world signals like temperature, pressure, light and sound are analog (continuously varying), but the 8085 works only with digital (binary) data. So converters are needed.
+1) Analog input interfacing (analog to digital):
+Sensor/transducer -> signal conditioning (amplifier, filter) -> sample and hold -> ADC -> 8085 (through 8255 or an I/O port).
+The ADC converts an analog voltage into an 8-bit binary number. Example: ADC0808/0809 (8-bit, 8 channels, successive approximation, about 100 us).
+2) Analog output interfacing (digital to analog):
+8085 -> latch/port -> DAC -> op-amp (current to voltage) -> actuator (motor, speaker, valve).
+The DAC converts a binary number into a proportional analog voltage. Example: DAC0808 (8-bit, R-2R ladder).
+3) Digital interfacing: digital devices (switches, LEDs, relays, 7-segment, keyboard) are connected directly through ports (8255), buffers and drivers, with proper voltage and current levels (TTL 0-5V).
+6M extra:
+Important terms:
+Resolution = Vref / 2^n; for 8-bit and 5V: 5/256 = 19.5 mV per step.
+Conversion time: the time the ADC takes to convert one sample.
+ADC types: flash (fastest), successive approximation, dual slope (slow, accurate), counter type.
+DAC types: weighted resistor, R-2R ladder.
+ADC handshake signals: SOC (start of conversion), EOC (end of conversion), OE (output enable).
+Example system: temperature controller - LM35 sensor -> ADC -> 8085 compares with the set value -> relay turns the heater ON/OFF.
+
+# ===== UNIT 4: Interrupts and Serial Communication =====
+
+Q: [4.1] What is an interrupt? Why are interrupts required in a microprocessor?
+A: Interrupt: a signal (from hardware or from a software instruction) that tells the uP to stop the current program for some time, run a special program called the Interrupt Service Routine (ISR), and then return to the main program from where it stopped.
+Why interrupts are required:
+1) Without interrupts, the uP must check (poll) each device again and again - this wastes uP time.
+2) With interrupts, the uP does its main work and serves a device only when the device asks - efficient use of uP time.
+3) Fast response to urgent or real-time events (power failure, alarm, timer tick, key press).
+4) Slow I/O devices (keyboard, printer) can work easily with a fast uP.
+5) Many devices can be served one by one using priority.
+6) Used for multitasking, timekeeping and error handling.
+Types in 8085: hardware (TRAP, RST 7.5, RST 6.5, RST 5.5, INTR) and software (RST 0-7); maskable and non-maskable; vectored and non-vectored.
+6M extra:
+Polling vs interrupt: in polling the uP keeps asking every device "do you need service?" in a loop. In the interrupt method the device itself informs the uP. (Like a teacher checking every student one by one vs students raising their hands.)
+Example: a key press interrupts the uP through RST 5.5; the uP reads the key in the ISR and returns.
+Process in short: interrupt request -> current instruction completed -> PC saved on stack -> jump to ISR -> ISR runs -> RET -> main program continues.
+
+Q: [4.2] Explain the interrupt structure of 8085.
+A: Interrupt structure means the types, priority, vector addresses and control of interrupts in the 8085.
+1) Hardware interrupts (5 pins):
+TRAP - non-maskable, edge + level, vector 0024H, priority 1 (highest)
+RST 7.5 - maskable, rising edge, vector 003CH, priority 2
+RST 6.5 - maskable, level, vector 0034H, priority 3
+RST 5.5 - maskable, level, vector 002CH, priority 4
+INTR - maskable, level, non-vectored, priority 5 (lowest)
+2) Software interrupts: RST 0 to RST 7 (1-byte instructions), vector = n x 8: 0000H, 0008H, 0010H, 0018H, 0020H, 0028H, 0030H, 0038H.
+3) Vectored / non-vectored: vectored interrupts have a fixed ISR address (TRAP, RST x.5); INTR is non-vectored (the device gives the address using RST n or CALL).
+4) Maskable / non-maskable: all except TRAP can be disabled.
+5) Interrupt control instructions:
+EI - enable all maskable interrupts (sets the interrupt enable flip-flop).
+DI - disable all maskable interrupts.
+SIM - set mask: masks/unmasks RST 7.5, 6.5, 5.5 one by one, resets the RST 7.5 flip-flop, and sends serial output (SOD).
+RIM - reads masks, pending interrupts, IE status and SID.
+6M extra:
+SIM accumulator format: D7 SOD, D6 SDE, D5 x, D4 R7.5, D3 MSE, D2 M7.5, D1 M6.5, D0 M5.5 (1 = masked).
+RIM accumulator format: D7 SID, D6 I7.5, D5 I6.5, D4 I5.5 (pending), D3 IE, D2 M7.5, D1 M6.5, D0 M5.5.
+Example: MVI A,08H then SIM -> unmask all three RST x.5 interrupts; then EI.
+After RESET, and when an interrupt is accepted, maskable interrupts are disabled automatically; EI must be used again (usually in the ISR before RET).
+
+Q: [4.3] Explain the hardware interrupts of 8085.
+A: Hardware interrupts come from external devices on the interrupt pins of 8085. There are 5:
+1) TRAP (pin 6): non-maskable (cannot be disabled by DI or SIM), highest priority, vectored (0024H). Edge and level triggered - the input must go high and stay high until it is acknowledged (this avoids false triggering by noise). Used for power failure and emergencies.
+2) RST 7.5 (pin 7): maskable (by DI and SIM), vectored (003CH), positive edge triggered. The request is stored in an internal flip-flop, so a short pulse is enough; the flip-flop can be reset by SIM (bit D4).
+3) RST 6.5 (pin 8): maskable, vectored (0034H), level triggered (must stay high until served).
+4) RST 5.5 (pin 9): maskable, vectored (002CH), level triggered.
+5) INTR (pin 10): maskable (only by DI/EI, not by SIM), non-vectored, level triggered, lowest priority. When accepted, 8085 sends INTA' (pin 11); the external device puts an RST n (1-byte) or CALL (3-byte) instruction on the data bus, which gives the ISR address.
+INTA' (pin 11): interrupt acknowledge output, used only for INTR.
+6M extra:
+Vector address calculation: RST 5.5 -> 5.5 x 8 = 44 = 002CH; RST 6.5 -> 52 = 0034H; RST 7.5 -> 60 = 003CH; TRAP (RST 4.5) -> 36 = 0024H.
+There are only 4 bytes between vector addresses, so a JMP to the actual ISR is written at the vector address.
+To use RST x.5: SIM (unmask) + EI.
+
+Q: [4.4] Explain TRAP, RST 7.5, RST 6.5, RST 5.5 and INTR.
+A: 1) TRAP:
+- Pin 6, non-maskable (cannot be disabled), highest priority.
+- Edge and level sensitive: needs a rising edge and must stay high until acknowledged.
+- Vectored: ISR at 0024H.
+- Use: power failure, critical errors.
+2) RST 7.5:
+- Pin 7, maskable (SIM bit D2 and DI), priority 2.
+- Rising (positive) edge triggered; the request is latched in the RST 7.5 flip-flop even if the pulse is short.
+- Vector 003CH. The flip-flop can be cleared by SIM bit D4 (R7.5).
+3) RST 6.5:
+- Pin 8, maskable (SIM bit D1 and DI), priority 3.
+- Level triggered (the high level must stay until acknowledged).
+- Vector 0034H.
+4) RST 5.5:
+- Pin 9, maskable (SIM bit D0 and DI), priority 4.
+- Level triggered. Vector 002CH.
+5) INTR:
+- Pin 10, maskable only by DI/EI, lowest priority (5).
+- Level triggered, non-vectored.
+- When accepted, 8085 makes INTA' low; the device puts RST n or CALL addr on the data bus; the uP executes it and goes to the ISR. Used with the 8259 PIC to get more interrupts.
+6M extra:
+Masking example:
+MVI A,0EH ;MSE = 1, mask 7.5 and 6.5, unmask 5.5
+SIM
+EI        ;now only RST 5.5 (and TRAP) work
+To check pending interrupts: RIM, then test bits D4-D6.
+
+Q: [4.5] Compare the different hardware interrupts of 8085 based on priority and masking.
+A: 1) TRAP: pin 6, priority 1 (highest), non-maskable, edge + level triggered, vector 0024H.
+2) RST 7.5: pin 7, priority 2, maskable by SIM (D2) and DI, rising edge triggered (latched), vector 003CH.
+3) RST 6.5: pin 8, priority 3, maskable by SIM (D1) and DI, level triggered, vector 0034H.
+4) RST 5.5: pin 9, priority 4, maskable by SIM (D0) and DI, level triggered, vector 002CH.
+5) INTR: pin 10, priority 5 (lowest), maskable only by DI (not SIM), level triggered, non-vectored (address from the device).
+Points of comparison:
+- Priority: when two come together, the higher priority one is served first.
+- Masking: TRAP cannot be masked. RST 7.5, 6.5, 5.5 can be masked one by one using SIM and all together using DI. INTR only by DI.
+- Vectored: TRAP and RST x.5 have fixed addresses; INTR needs an external RST n or CALL.
+- Acknowledge: only INTR gives INTA'.
+6M extra:
+Why TRAP is highest: it is used for emergencies like power failure, so it must never be ignored.
+Why RST 7.5 is edge triggered: a short pulse is remembered by its flip-flop - good for timer pulses.
+Level triggered interrupts (6.5, 5.5, INTR) must stay high until served, otherwise the request is lost.
+
+Q: [4.6] Explain the priority sequence of 8085 hardware interrupts.
+A: When more than one interrupt comes at the same time, 8085 serves them in a fixed priority order (fixed in hardware):
+1) TRAP - highest
+2) RST 7.5
+3) RST 6.5
+4) RST 5.5
+5) INTR - lowest
+Explanation:
+1) TRAP has the highest priority because it is non-maskable and used for critical events like power failure.
+2) RST 7.5, RST 6.5 and RST 5.5 come next in this order; they are vectored and maskable.
+3) INTR is lowest; it is non-vectored and needs an extra INTA' cycle.
+4) 8085 checks the interrupt pins at the end of every instruction. If several are pending, it accepts the highest priority one first.
+5) While an ISR runs, maskable interrupts are disabled (IE reset). If EI is used inside the ISR, a higher priority interrupt can interrupt it (nesting).
+6) A lower priority level-triggered request must stay high until it is served; RST 7.5 is remembered by its flip-flop.
+Example: RST 6.5 and RST 5.5 come together -> RST 6.5 ISR (0034H) runs first; RST 5.5 (002CH) is served after it.
+6M extra:
+Software interrupts RST 0-7 have no priority; they run whenever the instruction is executed.
+For INTR, priority can be extended using the 8259 programmable interrupt controller (8 levels).
+Vector table: TRAP 0024H, RST 7.5 003CH, RST 6.5 0034H, RST 5.5 002CH.
+
+Q: [4.7] What is the difference between maskable and non-maskable interrupts?
+A: Maskable interrupt: can be disabled (ignored) or enabled by software. Non-maskable interrupt: cannot be disabled; it is always accepted.
+Differences:
+1) Control: maskable - enabled by EI and disabled by DI (and by SIM for RST x.5). Non-maskable - not affected by EI, DI or SIM.
+2) Examples in 8085: maskable - RST 7.5, RST 6.5, RST 5.5, INTR. Non-maskable - TRAP only.
+3) Priority: maskable interrupts have lower priority; TRAP has the highest.
+4) Use: maskable - normal I/O devices (keyboard, timer, printer). Non-maskable - emergency events (power failure, memory error).
+5) Response: maskable is served only if enabled and unmasked. Non-maskable is always served right after the current instruction.
+6) Vectoring: maskable can be vectored (RST x.5) or non-vectored (INTR); TRAP is vectored (0024H).
+6M extra:
+Masking instructions: SIM with MSE (D3) = 1 masks RST 7.5/6.5/5.5 one by one; DI disables all maskable interrupts; EI enables them.
+Example: MVI A,0BH ; SIM -> masks RST 5.5 and RST 6.5, keeps RST 7.5 enabled.
+Why TRAP is non-maskable: so that critical events like power failure are never missed - the uP can save important data before the power goes.
+
+Q: [4.8] Explain the SID and SOD pins of 8085.
+A: 8085 has two pins for serial data transfer (one bit at a time):
+1) SID (Serial Input Data), pin 5 - input:
+- The bit on this pin is read into D7 of the accumulator by the RIM instruction.
+- The program checks D7 after RIM to get the bit.
+2) SOD (Serial Output Data), pin 4 - output:
+- Bit D7 of the accumulator is sent to the SOD pin by the SIM instruction, only if D6 (SDE - serial data enable) = 1.
+- Example: MVI A,C0H ; SIM -> SOD = 1. MVI A,40H ; SIM -> SOD = 0.
+SIM format: D7 = SOD, D6 = SDE, D5 = x, D4 = R7.5, D3 = MSE, D2-D0 = masks.
+RIM format: D7 = SID, D6-D4 = pending interrupts, D3 = IE, D2-D0 = masks.
+Use: software controlled serial communication (a software UART) with a terminal, PC or another uP; also as a 1-bit input/output pin (switch, LED).
+6M extra:
+Timing (baud rate) is controlled by a software delay between bits.
+Example - read one bit:
+RIM       ;D7 of A = SID
+ANI 80H   ;keep only D7
+JZ ZERO   ;bit = 0
+Advantage: only 2 lines, no extra chip. Disadvantage: slow, and the uP is busy during the transfer. For faster serial transfer the 8251 USART is used.
+
+Q: [4.9] Explain serial communication in 8085.
+A: Serial communication: data is sent one bit at a time over a single line (in parallel communication, 8 bits go together). It needs fewer wires and is good for long distances.
+Types:
+1) Synchronous: data is sent in blocks with a common clock.
+2) Asynchronous: each character is sent with start and stop bits; no common clock.
+Asynchronous frame: start bit (0) + 8 data bits (LSB first) + optional parity bit + 1 or 2 stop bits (1). Idle line = 1.
+Baud rate: number of bits per second (for example 1200, 9600).
+Directions: simplex (one way), half duplex (both ways, one at a time), full duplex (both ways together).
+In 8085, serial communication is done in two ways:
+1) Software method: SID (pin 5) and SOD (pin 4) with RIM and SIM instructions; the bit time is made by a delay subroutine.
+2) Hardware method: 8251 USART (a programmable chip that converts parallel data to serial and back).
+6M extra:
+Program to send the character in register C through SOD (11 bits: 1 start + 8 data + 2 stop):
+      MVI B,0BH    ;11 bits
+      XRA A        ;CY = 0 (start bit)
+NEXT: MVI A,80H    ;D7 = 1
+      RAR          ;CY -> D7, D6 (SDE) = 1
+      SIM          ;send bit on SOD
+      CALL BITTIME ;1-bit delay
+      STC          ;CY = 1 (stop bits)
+      MOV A,C
+      RAR          ;next data bit -> CY
+      MOV C,A
+      DCR B
+      JNZ NEXT
+      RET
+BITTIME = 1/baud rate (for 1200 baud = 833 us).
+
+Q: [4.10] Explain the function of HOLD and HLDA signals in 8085.
+A: HOLD and HLDA are used for DMA (Direct Memory Access), where a DMA controller (8257/8237) transfers data directly between memory and an I/O device without using the uP.
+1) HOLD (pin 39, input, active high):
+- The DMA controller makes HOLD = 1 to ask the uP for control of the address bus, data bus and control bus.
+2) HLDA (pin 38, output, active high) - Hold Acknowledge:
+- After completing the current machine cycle, 8085 puts the address bus, data bus, RD', WR' and IO/M' in high impedance (tri-state) and makes HLDA = 1.
+- This tells the DMA controller that the buses are free.
+Sequence:
+1) DMA controller makes HOLD = 1.
+2) 8085 completes the current machine cycle.
+3) 8085 floats its buses and makes HLDA = 1.
+4) DMA controller uses the buses and transfers data between memory and I/O at high speed.
+5) DMA controller makes HOLD = 0.
+6) 8085 makes HLDA = 0, takes back the buses and the program continues.
+6M extra:
+During HOLD the uP cannot use the buses, but it can finish internal work of the current instruction.
+Use: fast block data transfer for disks, display memory and fast I/O; uP time is saved.
+Diagram: I/O device <-> DMA controller <-> system buses <-> memory; DMA controller HOLD -> 8085, 8085 HLDA -> DMA controller.
+
+Q: [4.11] Compare hardware interrupts and software interrupts in 8085.
+A: 1) Source: hardware - an external device signal on an interrupt pin. Software - executing an instruction (RST n) in the program.
+2) In 8085: hardware - TRAP, RST 7.5, RST 6.5, RST 5.5, INTR (5). Software - RST 0 to RST 7 (8).
+3) Timing: hardware - asynchronous, can come at any time. Software - synchronous, happens at a fixed place in the program.
+4) Masking: hardware - all except TRAP can be masked. Software - cannot be masked (always executed).
+5) Priority: hardware - fixed priority (TRAP highest, INTR lowest). Software - no priority.
+6) Vector address: hardware - TRAP 0024H, RST 7.5 003CH, RST 6.5 0034H, RST 5.5 002CH, INTR from the device. Software - n x 8 (RST 0 = 0000H ... RST 7 = 0038H).
+7) Acknowledge: hardware INTR gives INTA'. Software needs no acknowledge.
+8) Use: hardware - I/O devices, emergencies. Software - calling monitor routines, breakpoints, debugging.
+6M extra:
+RST n is a 1-byte CALL instruction: it saves PC on the stack and jumps to n x 8.
+Opcodes: RST 0 = C7H, RST 1 = CFH, RST 2 = D7H, RST 3 = DFH, RST 4 = E7H, RST 5 = EFH, RST 6 = F7H, RST 7 = FFH.
+INTR uses software RST n: the device places the RST opcode on the data bus during INTA'.
+Note: RST 5.5, 6.5, 7.5 (hardware) are different from RST 5, 6, 7 (software).
+
+Q: [4.12] Explain how 8085 handles an interrupt request, from receiving the request to executing the interrupt service routine.
+A: Steps:
+1) Interrupts are enabled by EI (and RST x.5 are unmasked by SIM) in the main program.
+2) An external device sends an interrupt request on a pin (for example RST 6.5 goes high).
+3) 8085 checks (samples) the interrupt pins at the end of every instruction.
+4) If the interrupt is enabled and not masked (TRAP always), and it is the highest priority pending one, 8085 accepts it after finishing the current instruction.
+5) 8085 resets the interrupt enable flip-flop (further maskable interrupts are disabled).
+6) For INTR only: 8085 makes INTA' = 0; the device puts an RST n or CALL instruction on the data bus.
+7) 8085 saves the return address (contents of PC) on the stack (SP decreases by 2).
+8) PC is loaded with the vector address (for example 0034H for RST 6.5) - control goes there.
+9) At the vector address, a JMP instruction sends control to the actual ISR.
+10) ISR: save registers (PUSH PSW, PUSH B ...), serve the device, restore registers (POP), EI to enable interrupts again, RET.
+11) RET takes the return address from the stack into PC, and the main program continues from where it was interrupted.
+6M extra:
+Example ISR for RST 6.5:
+0034H: JMP 3000H
+3000H: PUSH PSW
+       PUSH B
+       ;service code
+       POP B
+       POP PSW
+       EI
+       RET
+Flow: main program -> request -> finish current instruction -> save PC -> vector address -> ISR -> RET -> main program.
+
+# ===== UNIT 5: 8085 Programming Applications =====
+
+Q: [5.1] Explain the basic steps involved in writing an 8085 assembly language program.
+A: Steps:
+1) Define the problem: understand clearly what the program must do, its inputs and outputs (for example: add two numbers at 2050H and 2051H, result at 2052H).
+2) Algorithm: write the solution step by step in simple words.
+3) Flowchart: draw it using symbols - oval (start/stop), parallelogram (input/output), rectangle (process), diamond (decision).
+4) Choose memory locations and registers: decide where the program, data, result and stack will be (for example program from 2000H, data at 2050H).
+5) Write the program in mnemonics: label, opcode, operand and comment for each line.
+6) Assemble: convert mnemonics to hex opcodes (by hand using the opcode table, or with an assembler) and give memory addresses.
+7) Load and execute: enter the hex codes and data into the trainer kit memory and run the program.
+8) Test and debug: check the results; use single step and breakpoints to find and correct errors.
+9) Documentation: keep the algorithm, comments and results for future use.
+6M extra:
+Example (add 2 numbers), hand assembled:
+2000: 3A 50 20  LDA 2050H
+2003: 47        MOV B,A
+2004: 3A 51 20  LDA 2051H
+2007: 80        ADD B
+2008: 32 52 20  STA 2052H
+200B: 76        HLT
+Good habits: initialize SP (LXI SP) when using CALL/PUSH, use labels for loops, write comments.
+
+Q: [5.2] Write an 8085 program for addition of two 8-bit numbers.
+A: Aim: add the 8-bit numbers at 2050H and 2051H; store the sum at 2052H and the carry at 2053H.
+Algorithm: 1) HL = 2050H. 2) A = 1st number. 3) A = A + 2nd number. 4) C = 00H; if carry, C = 01H. 5) Store sum and carry. 6) Stop.
+Program (address, hex code, mnemonic):
+2000: 21 50 20  LXI H,2050H
+2003: 7E        MOV A,M
+2004: 23        INX H
+2005: 86        ADD M
+2006: 0E 00     MVI C,00H
+2008: D2 0C 20  JNC 200CH
+200B: 0C        INR C
+200C: 23        INX H
+200D: 77        MOV M,A
+200E: 23        INX H
+200F: 71        MOV M,C
+2010: 76        HLT
+Example: 2050H = 98H, 2051H = 9AH -> 98H + 9AH = 132H, so 2052H = 32H (sum), 2053H = 01H (carry).
+6M extra:
+Line by line: LXI H points to the data; MOV A,M takes the 1st number; ADD M adds the 2nd; MVI C clears the carry counter (MVI does not change flags); JNC skips if there is no carry; INR C makes carry = 1; MOV M,A and MOV M,C store the results.
+Flowchart: Start -> load 1st number -> add 2nd -> carry? -> yes: C = 1 -> store sum and carry -> Stop.
+Program size: 17 bytes (2000H to 2010H).
+
+Q: [5.3] Write an 8085 program for subtraction of two 8-bit numbers.
+A: Aim: subtract the number at 2051H from the number at 2050H; store the result at 2052H and the borrow at 2053H.
+Algorithm: 1) HL = 2050H. 2) A = 1st number. 3) A = A - 2nd number. 4) C = 00H; if borrow (CY = 1), C = 01H. 5) Store result and borrow. 6) Stop.
+Program (address, hex code, mnemonic):
+2000: 21 50 20  LXI H,2050H
+2003: 7E        MOV A,M
+2004: 23        INX H
+2005: 96        SUB M
+2006: 0E 00     MVI C,00H
+2008: D2 0C 20  JNC 200CH
+200B: 0C        INR C
+200C: 23        INX H
+200D: 77        MOV M,A
+200E: 23        INX H
+200F: 71        MOV M,C
+2010: 76        HLT
+Example 1: 2050H = 75H, 2051H = 32H -> 2052H = 43H, 2053H = 00H.
+Example 2: 2050H = 32H, 2051H = 75H -> 2052H = BDH (2's complement of 43H), 2053H = 01H.
+6M extra:
+SUB is done by 2's complement addition inside the ALU; CY = 1 means borrow (the answer is negative).
+To store the magnitude when there is a borrow, add CMA and INR A after INR C: BDH -> 43H.
+Only the opcode of SUB M (96H) differs from the addition program (ADD M = 86H).
+
+Q: [5.4] Write an 8085 program for addition of two 16-bit numbers.
+A: Aim: add the 16-bit number at 2050H-2051H to the 16-bit number at 2052H-2053H (low byte first); store the result at 2054H-2055H and the carry at 2056H.
+Algorithm: 1) HL = 1st number, move it to DE. 2) HL = 2nd number. 3) HL = HL + DE using DAD D. 4) C = carry. 5) Store result and carry. 6) Stop.
+Program:
+2000: 2A 50 20  LHLD 2050H ;HL = 1st
+2003: EB        XCHG       ;DE = 1st
+2004: 2A 52 20  LHLD 2052H ;HL = 2nd
+2007: 0E 00     MVI C,00H  ;carry = 0
+2009: 19        DAD D      ;HL = HL + DE
+200A: D2 0E 20  JNC 200EH  ;no carry
+200D: 0C        INR C      ;carry = 1
+200E: 22 54 20  SHLD 2054H ;store result
+2011: 79        MOV A,C
+2012: 32 56 20  STA 2056H  ;store carry
+2015: 76        HLT
+Example 1: 1234H + 4321H: 2050H = 34H, 2051H = 12H, 2052H = 21H, 2053H = 43H -> 2054H = 55H, 2055H = 55H, 2056H = 00H.
+Example 2: F0F0H + 1111H = 1 0201H -> 2054H = 01H, 2055H = 02H, 2056H = 01H.
+6M extra:
+DAD D adds 16-bit DE to HL and changes only the CY flag.
+Another method (byte by byte, using ADC):
+LDA 2050H
+MOV B,A
+LDA 2052H
+ADD B      ;low bytes
+STA 2054H
+LDA 2051H
+MOV B,A
+LDA 2053H
+ADC B      ;high bytes + carry
+STA 2055H
+HLT
+
+Q: [5.5] Write an 8085 program to perform logical AND, OR and XOR operations.
+A: Aim: do AND, OR and XOR of the numbers at 2050H and 2051H; store AND at 2052H, OR at 2053H and XOR at 2054H.
+Program:
+2000: 3A 51 20  LDA 2051H ;2nd number
+2003: 47        MOV B,A   ;B = 2nd
+2004: 3A 50 20  LDA 2050H ;A = 1st
+2007: A0        ANA B     ;AND
+2008: 32 52 20  STA 2052H
+200B: 3A 50 20  LDA 2050H
+200E: B0        ORA B     ;OR
+200F: 32 53 20  STA 2053H
+2012: 3A 50 20  LDA 2050H
+2015: A8        XRA B     ;XOR
+2016: 32 54 20  STA 2054H
+2019: 76        HLT
+Example: 2050H = 3CH (0011 1100), 2051H = 0FH (0000 1111):
+AND -> 2052H = 0CH (0000 1100)
+OR  -> 2053H = 3FH (0011 1111)
+XOR -> 2054H = 33H (0011 0011)
+6M extra:
+Flags: ANA makes CY = 0 and AC = 1; ORA and XRA make CY = 0 and AC = 0; S, Z, P change as per the result.
+With immediate data: ANI 0FH, ORI F0H, XRI FFH (XRI FFH complements all bits).
+Uses: AND - mask (clear) bits; OR - set bits; XOR - complement bits or compare two numbers (equal numbers give 00H).
+
+Q: [5.6] Write an 8085 program to find the largest number in a given array.
+A: Aim: count of numbers is at 2050H, the array starts at 2051H; store the largest number at 3000H.
+Algorithm: 1) C = count. 2) A = first number (assume largest). 3) Compare A with the next number. 4) If the next number is bigger, A = that number. 5) Repeat for all numbers. 6) Store A.
+Program:
+      LXI H,2050H ;pointer
+      MOV C,M     ;C = count
+      INX H
+      MOV A,M     ;A = 1st number
+      DCR C
+LOOP: INX H       ;next number
+      CMP M       ;A - M
+      JNC SKIP    ;A >= M, keep A
+      MOV A,M     ;new largest
+SKIP: DCR C
+      JNZ LOOP
+      STA 3000H   ;store largest
+      HLT
+Example: 2050H = 05H (count), data = 12H, 45H, 0AH, 7FH, 33H -> 3000H = 7FH.
+6M extra:
+Hex codes (program from 2000H): 21 50 20, 4E, 23, 7E, 0D, 23 (LOOP 2007H), BE, D2 0D 20, 7E, 0D (SKIP 200DH), C2 07 20, 32 00 30, 76.
+CMP M: if A < M then CY = 1, so the bigger number is moved into A.
+For the smallest number, change JNC to JC.
+Count should be 2 or more.
+
+Q: [5.7] Write an 8085 program to generate a time delay.
+A: A time delay is made by running a loop many times; each instruction takes a fixed number of T-states. At 3 MHz, 1 T-state = 0.333 us.
+Program 1 - delay using one register:
+      MVI C,FFH   ;7 T
+LOOP: DCR C       ;4 T
+      JNZ LOOP    ;10 T (7 T last time)
+Delay calculation:
+Outside loop To = 7 T.
+Loop TL = (4 + 10) x 255 - 3 = 3567 T (count FFH = 255; the last JNZ takes 7 T, so subtract 3).
+Total = 7 + 3567 = 3574 T = 3574 x 0.333 us = 1.19 ms.
+6M extra:
+Program 2 - longer delay using a register pair:
+      LXI B,FFFFH ;10 T
+LOOP: DCX B       ;6 T
+      MOV A,C     ;4 T
+      ORA B       ;4 T
+      JNZ LOOP    ;10/7 T
+Loop = 24 T x 65535 - 3 = 1572837 T; total = 1572847 T x 0.333 us = about 0.524 s.
+DCX does not change flags, so MOV A,C and ORA B are used to check BC = 0.
+Finding the count for 1 ms: 1 ms = 3000 T. N = (3000 - 7 + 3) / 14 = 214 = D6H, so use MVI C,D6H.
+As a subroutine (CALL 18 T and RET 10 T are also added), delays can be called many times for long delays.
+
+Q: [5.8] Explain the interfacing of LEDs with 8085 and write a suitable program.
+A: Interfacing: 8 LEDs are connected to Port A of 8255 (PA0-PA7). Each LED has a 330 ohm series resistor to limit the current.
+1) Active high: port pin -> resistor -> LED -> ground; logic 1 = LED ON.
+2) Active low: +5V -> resistor -> LED -> port pin; logic 0 = LED ON (TTL pins can sink more current).
+For more current, a buffer/driver (74LS244, ULN2803 or transistors) is used.
+8255: Port A = 80H, control register = 83H, control word = 80H (all ports output, mode 0).
+Program (blink all LEDs, active high):
+      LXI SP,27FFH ;stack
+      MVI A,80H    ;all output
+      OUT 83H
+LOOP: MVI A,FFH    ;all LEDs ON
+      OUT 80H
+      CALL DELAY
+      MVI A,00H    ;all LEDs OFF
+      OUT 80H
+      CALL DELAY
+      JMP LOOP
+DELAY: LXI D,FFFFH
+DL:   DCX D
+      MOV A,E
+      ORA D
+      JNZ DL
+      RET
+6M extra:
+Running light (one LED moves left):
+      MVI B,01H
+L2:   MOV A,B
+      OUT 80H
+      CALL DELAY
+      MOV A,B
+      RLC          ;next LED
+      MOV B,A
+      JMP L2
+Without the delay, LEDs would change too fast to see. Delay of about 0.5 s gives a visible blink.
+
+Q: [5.9] Explain the interfacing of a seven-segment display with 8085 and write a suitable program.
+A: A seven-segment display has 7 LEDs (a to g) plus dp. Two types:
+1) Common cathode (CC): cathodes to ground; segment ON with 1.
+2) Common anode (CA): anodes to +5V; segment ON with 0.
+Interfacing: segments a-g, dp are connected to Port A of 8255 (PA0 = a ... PA6 = g, PA7 = dp) through 330 ohm resistors (or a driver). Control word 80H (Port A output).
+CC codes: 0 = 3FH, 1 = 06H, 2 = 5BH, 3 = 4FH, 4 = 66H, 5 = 6DH, 6 = 7DH, 7 = 07H, 8 = 7FH, 9 = 6FH.
+Program (show 0 to 9 again and again; code table at 2050H):
+      LXI SP,27FFH
+      MVI A,80H     ;Port A output
+      OUT 83H
+START: LXI H,2050H  ;code table
+      MVI C,0AH     ;10 digits
+NEXT: MOV A,M       ;get code
+      OUT 80H       ;show digit
+      CALL DELAY    ;about 0.5 s
+      INX H
+      DCR C
+      JNZ NEXT
+      JMP START
+DELAY: LXI D,FFFFH
+DL:   DCX D
+      MOV A,E
+      ORA D
+      JNZ DL
+      RET
+Table at 2050H: 3F, 06, 5B, 4F, 66, 6D, 7D, 07, 7F, 6F.
+6M extra:
+How the code is made (CC): for "2", segments a, b, d, e, g are ON -> D6..D0 = g f e d c b a = 1 0 1 1 0 1 1 -> 5BH.
+For CA displays use complement codes (0 = C0H, 1 = F9H, 2 = A4H ...).
+Many digits: multiplexing - Port A gives segment codes, Port B selects one digit at a time; each digit ON for about 1-2 ms, repeated fast (persistence of vision).
+
+Q: [5.10] Explain keyboard interfacing with 8085 and write a program to read a key.
+A: Interfacing: 8 push-button keys are connected to Port A of 8255 (PA0-PA7) with pull-up resistors. A key not pressed gives 1; a pressed key gives 0 (no key = FFH). Port A is input: control word 90H.
+Key bounce: when pressed, contacts bounce for 10-20 ms, so the program waits about 20 ms (debounce) and reads again.
+Program (wait for a key and store its number 0-7 at 2050H):
+      LXI SP,27FFH
+      MVI A,90H     ;PA input
+      OUT 83H
+WAIT: IN 80H        ;read keys
+      CPI FFH       ;FFH = no key
+      JZ WAIT
+      CALL DELAY    ;20 ms debounce
+      IN 80H        ;read again
+      CPI FFH
+      JZ WAIT       ;was noise
+      MVI B,00H     ;key number
+FIND: RRC           ;next bit -> CY
+      JNC FOUND     ;0 = pressed key
+      INR B
+      JMP FIND
+FOUND: MOV A,B
+      STA 2050H     ;store key no.
+      HLT
+DELAY: LXI D,09C4H  ;about 20 ms
+DL:   DCX D
+      MOV A,E
+      ORA D
+      JNZ DL
+      RET
+6M extra:
+Matrix keyboard (more keys): rows to Port C (output), columns to Port A (input). Steps: 1) check all keys released, 2) wait for a key press, 3) debounce, 4) ground one row at a time and read the columns to find the key, 5) key code = row x number of columns + column, 6) use a look-up table for the key value.
+DELAY count: 20 ms = 60000 T at 3 MHz; loop = 24 T, so count = 2500 = 09C4H.
+The 8279 chip can do keyboard scanning and debouncing in hardware.
+
+Q: [5.11] Explain ADC interfacing with 8085 and write a suitable program for reading an analog input.
+A: ADC (Analog to Digital Converter) converts an analog voltage into a digital number. ADC0808/0809: 8-bit, 8 analog inputs (IN0-IN7), successive approximation type, conversion time about 100 us, clock about 500 kHz.
+ADC0809 signals: IN0-IN7 (inputs), ADD A, B, C (channel select), ALE (latch channel address), START (start conversion), EOC (end of conversion), OE (output enable), D0-D7 (output), Vref+, Vref-.
+Interfacing with 8255:
+Port A (input) <- D0-D7 of ADC
+Port B (output) PB0-PB2 -> ADD A, B, C
+Port C lower (output): PC0 -> ALE, PC1 -> START, PC2 -> OE
+Port C upper (input): PC7 <- EOC
+Control word = 98H (PA in, PC upper in, PB out, PC lower out).
+Program (read channel IN0, store at 2050H):
+      MVI A,98H
+      OUT 83H
+      MVI A,00H   ;channel IN0
+      OUT 81H
+      MVI A,01H   ;ALE = 1
+      OUT 82H
+      MVI A,03H   ;ALE = 1, START = 1
+      OUT 82H
+      MVI A,00H   ;START = 0, convert
+      OUT 82H
+W1:   IN 82H      ;wait EOC = 0
+      ANI 80H
+      JNZ W1
+W2:   IN 82H      ;wait EOC = 1
+      ANI 80H
+      JZ W2
+      MVI A,04H   ;OE = 1
+      OUT 82H
+      IN 80H      ;read value
+      STA 2050H   ;store
+      MVI A,00H   ;OE = 0
+      OUT 82H
+      HLT
+6M extra:
+Steps: select channel -> ALE latches channel -> START pulse -> wait for EOC -> OE = 1 -> read data.
+Calculation: Vin = D x Vref / 256. With Vref = 5V: resolution = 19.5 mV; D = 80H (128) means Vin = 2.5V.
+Uses: reading temperature (LM35), light, pressure sensors.
+
+Q: [5.12] Explain DAC interfacing with 8085 and write a program to generate a digital output waveform.
+A: DAC (Digital to Analog Converter) converts an 8-bit digital number into a proportional analog voltage. DAC0808: 8-bit, R-2R ladder type, current output, so an op-amp (741) is used to convert current to voltage.
+Interfacing: DAC inputs D0-D7 <- Port A of 8255 (output, control word 80H). The op-amp output is seen on a CRO.
+Output: Vo = Vref x D / 256 (00H -> 0V, FFH -> almost Vref).
+Program 1 - square wave:
+      LXI SP,27FFH
+      MVI A,80H    ;Port A output
+      OUT 83H
+LOOP: MVI A,00H    ;low level
+      OUT 80H
+      CALL DELAY
+      MVI A,FFH    ;high level
+      OUT 80H
+      CALL DELAY
+      JMP LOOP
+DELAY: MVI C,FFH
+DL:   DCR C
+      JNZ DL
+      RET
+6M extra:
+Program 2 - ramp (sawtooth) wave:
+      MVI A,80H
+      OUT 83H
+      MVI A,00H
+RAMP: OUT 80H      ;send value
+      INR A        ;00 to FF, then 00
+      JMP RAMP
+Program 3 - triangular wave:
+      MVI A,00H
+UP:   OUT 80H
+      INR A
+      CPI FFH
+      JNZ UP
+DOWN: OUT 80H
+      DCR A
+      JNZ DOWN
+      JMP UP
+Frequency: square wave frequency is set by DELAY. In the ramp, one step = OUT (10 T) + INR (4 T) + JMP (10 T) = 24 T = 8 us at 3 MHz, so one ramp = 256 x 8 us = 2.05 ms (about 488 Hz).
+A sine wave can be made by sending values from a look-up table.
+

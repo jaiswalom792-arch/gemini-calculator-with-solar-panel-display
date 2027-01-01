@@ -1,0 +1,234 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1060" viewBox="0 0 1200 1060" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<rect width="1200" height="1060" fill="#ffffff"/>
+<text x="600" y="46" text-anchor="middle" font-size="30" font-weight="800" fill="#111">PCF8575: kaunsa wire kis pin pe</text>
+<text x="600" y="76" text-anchor="middle" font-size="16" fill="#555">Board ko waise hi rakho jaise aapki photo me hai: GND / VCC / SDA / SCL / INT wali line LEFT side pe</text>
+<rect x="70" y="122" width="22" height="22" rx="4" fill="#2a9d50"/>
+<text x="100" y="139" font-size="15" fill="#333">Green = Casio keypad ki lines</text>
+<rect x="346.4" y="122" width="22" height="22" rx="4" fill="#f08c00"/>
+<text x="376.4" y="139" font-size="15" fill="#333">Orange = 3.3V</text>
+<rect x="501.2" y="122" width="22" height="22" rx="4" fill="#222"/>
+<text x="531.2" y="139" font-size="15" fill="#333">Black = GND</text>
+<rect x="640.8" y="122" width="22" height="22" rx="4" fill="#1c64d6"/>
+<text x="670.8" y="139" font-size="15" fill="#333">Blue = SDA</text>
+<rect x="772.8" y="122" width="22" height="22" rx="4" fill="#c99700"/>
+<text x="802.8" y="139" font-size="15" fill="#333">Yellow = SCL</text>
+<rect x="920.0" y="122" width="22" height="22" rx="4" fill="#9a9a9a"/>
+<text x="950.0" y="139" font-size="15" fill="#333">Grey X = kuch mat lagao</text>
+<text x="600" y="185" text-anchor="middle" font-size="15" fill="#555">Upar/neeche wali pin lines (headers) pe keypad ke wire. Left wali 5 pins ESP32 aur OLED ke liye.</text>
+<rect x="300" y="360" width="760" height="330" rx="12" fill="#1f4fbf" stroke="#12347f" stroke-width="3"/>
+<rect x="820" y="480" width="170" height="92" rx="4" fill="#202020"/>
+<text x="905" y="532" text-anchor="middle" font-size="18" fill="#ddd" font-family="Consolas,monospace">PCF8575</text>
+<text x="680" y="535" text-anchor="middle" font-size="15" fill="#cfdcff">(aapka blue board)</text>
+<circle cx="410" cy="390" r="11" fill="#8a8a8a" stroke="#6b5310" stroke-width="2"/>
+<circle cx="410" cy="390" r="4.5" fill="#1f4fbf"/>
+<text x="410" y="424" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Consolas,monospace">GND</text>
+<line x1="410" y1="379" x2="410" y2="300" stroke="#999" stroke-width="2" stroke-linecap="round"/>
+<rect x="380" y="248" width="60" height="52" rx="8" fill="#9a9a9a"/>
+<text x="410.0" y="271.0" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">X</text>
+<text x="410.0" y="290.0" text-anchor="middle" font-size="12" fill="#fff">khaali</text>
+<circle cx="480" cy="390" r="11" fill="#e0b44c" stroke="#6b5310" stroke-width="2"/>
+<circle cx="480" cy="390" r="4.5" fill="#1f4fbf"/>
+<text x="480" y="424" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Consolas,monospace">VDD</text>
+<line x1="480" y1="379" x2="480" y2="300" stroke="#f08c00" stroke-width="3" stroke-linecap="round"/>
+<rect x="450" y="248" width="60" height="52" rx="8" fill="#f08c00"/>
+<text x="480.0" y="271.0" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">3V3</text>
+<text x="480.0" y="290.0" text-anchor="middle" font-size="12" fill="#fff">ESP32</text>
+<circle cx="550" cy="390" r="11" fill="#e0b44c" stroke="#6b5310" stroke-width="2"/>
+<circle cx="550" cy="390" r="4.5" fill="#1f4fbf"/>
+<text x="550" y="424" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Consolas,monospace">P17</text>
+<line x1="550" y1="379" x2="550" y2="300" stroke="#2a9d50" stroke-width="3" stroke-linecap="round"/>
+<rect x="520" y="248" width="60" height="52" rx="8" fill="#2a9d50"/>
+<text x="550.0" y="271.0" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">L16</text>
+<text x="550.0" y="290.0" text-anchor="middle" font-size="12" fill="#fff">P17</text>
+<circle cx="620" cy="390" r="11" fill="#e0b44c" stroke="#6b5310" stroke-width="2"/>
+<circle cx="620" cy="390" r="4.5" fill="#1f4fbf"/>
+<text x="620" y="424" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Consolas,monospace">P16</text>
+<line x1="620" y1="379" x2="620" y2="300" stroke="#2a9d50" stroke-width="3" stroke-linecap="round"/>
+<rect x="590" y="248" width="60" height="52" rx="8" fill="#2a9d50"/>
+<text x="620.0" y="271.0" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">L15</text>
+<text x="620.0" y="290.0" text-anchor="middle" font-size="12" fill="#fff">P16</text>
+<circle cx="690" cy="390" r="11" fill="#e0b44c" stroke="#6b5310" stroke-width="2"/>
+<circle cx="690" cy="390" r="4.5" fill="#1f4fbf"/>
+<text x="690" y="424" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Consolas,monospace">P15</text>
+<line x1="690" y1="379" x2="690" y2="300" stroke="#2a9d50" stroke-width="3" stroke-linecap="round"/>
+<rect x="660" y="248" width="60" height="52" rx="8" fill="#2a9d50"/>
+<text x="690.0" y="271.0" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">L14</text>
+<text x="690.0" y="290.0" text-anchor="middle" font-size="12" fill="#fff">P15</text>
+<circle cx="760" cy="390" r="11" fill="#e0b44c" stroke="#6b5310" stroke-width="2"/>
+<circle cx="760" cy="390" r="4.5" fill="#1f4fbf"/>
+<text x="760" y="424" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Consolas,monospace">P14</text>
+<line x1="760" y1="379" x2="760" y2="300" stroke="#2a9d50" stroke-width="3" stroke-linecap="round"/>
+<rect x="730" y="248" width="60" height="52" rx="8" fill="#2a9d50"/>
+<text x="760.0" y="271.0" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">L13</text>
+<text x="760.0" y="290.0" text-anchor="middle" font-size="12" fill="#fff">P14</text>
+<circle cx="830" cy="390" r="11" fill="#e0b44c" stroke="#6b5310" stroke-width="2"/>
+<circle cx="830" cy="390" r="4.5" fill="#1f4fbf"/>
+<text x="830" y="424" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Consolas,monospace">P13</text>
+<line x1="830" y1="379" x2="830" y2="300" stroke="#2a9d50" stroke-width="3" stroke-linecap="round"/>
+<rect x="800" y="248" width="60" height="52" rx="8" fill="#2a9d50"/>
+<text x="830.0" y="271.0" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">L12</text>
+<text x="830.0" y="290.0" text-anchor="middle" font-size="12" fill="#fff">P13</text>
+<circle cx="900" cy="390" r="11" fill="#e0b44c" stroke="#6b5310" stroke-width="2"/>
+<circle cx="900" cy="390" r="4.5" fill="#1f4fbf"/>
+<text x="900" y="424" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Consolas,monospace">P12</text>
+<line x1="900" y1="379" x2="900" y2="300" stroke="#2a9d50" stroke-width="3" stroke-linecap="round"/>
+<rect x="870" y="248" width="60" height="52" rx="8" fill="#2a9d50"/>
+<text x="900.0" y="271.0" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">L11</text>
+<text x="900.0" y="290.0" text-anchor="middle" font-size="12" fill="#fff">P12</text>
+<circle cx="970" cy="390" r="11" fill="#e0b44c" stroke="#6b5310" stroke-width="2"/>
+<circle cx="970" cy="390" r="4.5" fill="#1f4fbf"/>
+<text x="970" y="424" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Consolas,monospace">P11</text>
+<line x1="970" y1="379" x2="970" y2="300" stroke="#2a9d50" stroke-width="3" stroke-linecap="round"/>
+<rect x="940" y="248" width="60" height="52" rx="8" fill="#2a9d50"/>
+<text x="970.0" y="271.0" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">L10</text>
+<text x="970.0" y="290.0" text-anchor="middle" font-size="12" fill="#fff">P11</text>
+<circle cx="1040" cy="390" r="11" fill="#e0b44c" stroke="#6b5310" stroke-width="2"/>
+<circle cx="1040" cy="390" r="4.5" fill="#1f4fbf"/>
+<text x="1040" y="424" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Consolas,monospace">P10</text>
+<line x1="1040" y1="379" x2="1040" y2="300" stroke="#2a9d50" stroke-width="3" stroke-linecap="round"/>
+<rect x="1010" y="248" width="60" height="52" rx="8" fill="#2a9d50"/>
+<text x="1040.0" y="271.0" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">L9</text>
+<text x="1040.0" y="290.0" text-anchor="middle" font-size="12" fill="#fff">P10</text>
+<text x="520" y="232" font-size="15" font-weight="700" fill="#2a9d50">Casio keypad ki Line 9 se 16 (agar itni hon)</text>
+<circle cx="410" cy="660" r="11" fill="#8a8a8a" stroke="#6b5310" stroke-width="2"/>
+<circle cx="410" cy="660" r="4.5" fill="#1f4fbf"/>
+<text x="410" y="640" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Consolas,monospace">GND</text>
+<line x1="410" y1="671" x2="410" y2="752" stroke="#999" stroke-width="2" stroke-linecap="round"/>
+<rect x="380" y="752" width="60" height="52" rx="8" fill="#9a9a9a"/>
+<text x="410.0" y="775.0" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">X</text>
+<text x="410.0" y="794.0" text-anchor="middle" font-size="12" fill="#fff">khaali</text>
+<circle cx="480" cy="660" r="11" fill="#8a8a8a" stroke="#6b5310" stroke-width="2"/>
+<circle cx="480" cy="660" r="4.5" fill="#1f4fbf"/>
+<text x="480" y="640" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Consolas,monospace">VDD</text>
+<line x1="480" y1="671" x2="480" y2="752" stroke="#999" stroke-width="2" stroke-linecap="round"/>
+<rect x="450" y="752" width="60" height="52" rx="8" fill="#9a9a9a"/>
+<text x="480.0" y="775.0" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">X</text>
+<text x="480.0" y="794.0" text-anchor="middle" font-size="12" fill="#fff">khaali</text>
+<circle cx="550" cy="660" r="11" fill="#e0b44c" stroke="#6b5310" stroke-width="2"/>
+<circle cx="550" cy="660" r="4.5" fill="#1f4fbf"/>
+<text x="550" y="640" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Consolas,monospace">P00</text>
+<line x1="550" y1="671" x2="550" y2="752" stroke="#2a9d50" stroke-width="3" stroke-linecap="round"/>
+<rect x="520" y="752" width="60" height="52" rx="8" fill="#2a9d50"/>
+<text x="550.0" y="775.0" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">L1</text>
+<text x="550.0" y="794.0" text-anchor="middle" font-size="12" fill="#fff">P00</text>
+<circle cx="620" cy="660" r="11" fill="#e0b44c" stroke="#6b5310" stroke-width="2"/>
+<circle cx="620" cy="660" r="4.5" fill="#1f4fbf"/>
+<text x="620" y="640" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Consolas,monospace">P01</text>
+<line x1="620" y1="671" x2="620" y2="752" stroke="#2a9d50" stroke-width="3" stroke-linecap="round"/>
+<rect x="590" y="752" width="60" height="52" rx="8" fill="#2a9d50"/>
+<text x="620.0" y="775.0" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">L2</text>
+<text x="620.0" y="794.0" text-anchor="middle" font-size="12" fill="#fff">P01</text>
+<circle cx="690" cy="660" r="11" fill="#e0b44c" stroke="#6b5310" stroke-width="2"/>
+<circle cx="690" cy="660" r="4.5" fill="#1f4fbf"/>
+<text x="690" y="640" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Consolas,monospace">P02</text>
+<line x1="690" y1="671" x2="690" y2="752" stroke="#2a9d50" stroke-width="3" stroke-linecap="round"/>
+<rect x="660" y="752" width="60" height="52" rx="8" fill="#2a9d50"/>
+<text x="690.0" y="775.0" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">L3</text>
+<text x="690.0" y="794.0" text-anchor="middle" font-size="12" fill="#fff">P02</text>
+<circle cx="760" cy="660" r="11" fill="#e0b44c" stroke="#6b5310" stroke-width="2"/>
+<circle cx="760" cy="660" r="4.5" fill="#1f4fbf"/>
+<text x="760" y="640" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Consolas,monospace">P03</text>
+<line x1="760" y1="671" x2="760" y2="752" stroke="#2a9d50" stroke-width="3" stroke-linecap="round"/>
+<rect x="730" y="752" width="60" height="52" rx="8" fill="#2a9d50"/>
+<text x="760.0" y="775.0" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">L4</text>
+<text x="760.0" y="794.0" text-anchor="middle" font-size="12" fill="#fff">P03</text>
+<circle cx="830" cy="660" r="11" fill="#e0b44c" stroke="#6b5310" stroke-width="2"/>
+<circle cx="830" cy="660" r="4.5" fill="#1f4fbf"/>
+<text x="830" y="640" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Consolas,monospace">P04</text>
+<line x1="830" y1="671" x2="830" y2="752" stroke="#2a9d50" stroke-width="3" stroke-linecap="round"/>
+<rect x="800" y="752" width="60" height="52" rx="8" fill="#2a9d50"/>
+<text x="830.0" y="775.0" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">L5</text>
+<text x="830.0" y="794.0" text-anchor="middle" font-size="12" fill="#fff">P04</text>
+<circle cx="900" cy="660" r="11" fill="#e0b44c" stroke="#6b5310" stroke-width="2"/>
+<circle cx="900" cy="660" r="4.5" fill="#1f4fbf"/>
+<text x="900" y="640" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Consolas,monospace">P05</text>
+<line x1="900" y1="671" x2="900" y2="752" stroke="#2a9d50" stroke-width="3" stroke-linecap="round"/>
+<rect x="870" y="752" width="60" height="52" rx="8" fill="#2a9d50"/>
+<text x="900.0" y="775.0" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">L6</text>
+<text x="900.0" y="794.0" text-anchor="middle" font-size="12" fill="#fff">P05</text>
+<circle cx="970" cy="660" r="11" fill="#e0b44c" stroke="#6b5310" stroke-width="2"/>
+<circle cx="970" cy="660" r="4.5" fill="#1f4fbf"/>
+<text x="970" y="640" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Consolas,monospace">P06</text>
+<line x1="970" y1="671" x2="970" y2="752" stroke="#2a9d50" stroke-width="3" stroke-linecap="round"/>
+<rect x="940" y="752" width="60" height="52" rx="8" fill="#2a9d50"/>
+<text x="970.0" y="775.0" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">L7</text>
+<text x="970.0" y="794.0" text-anchor="middle" font-size="12" fill="#fff">P06</text>
+<circle cx="1040" cy="660" r="11" fill="#e0b44c" stroke="#6b5310" stroke-width="2"/>
+<circle cx="1040" cy="660" r="4.5" fill="#1f4fbf"/>
+<text x="1040" y="640" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Consolas,monospace">P07</text>
+<line x1="1040" y1="671" x2="1040" y2="752" stroke="#2a9d50" stroke-width="3" stroke-linecap="round"/>
+<rect x="1010" y="752" width="60" height="52" rx="8" fill="#2a9d50"/>
+<text x="1040.0" y="775.0" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">L8</text>
+<text x="1040.0" y="794.0" text-anchor="middle" font-size="12" fill="#fff">P07</text>
+<text x="520" y="828" font-size="15" font-weight="700" fill="#2a9d50">Casio keypad ki Line 1 se 8</text>
+<circle cx="330" cy="445" r="11" fill="#e0b44c" stroke="#6b5310" stroke-width="2"/>
+<circle cx="330" cy="445" r="4.5" fill="#1f4fbf"/>
+<text x="350" y="450" font-size="15" font-weight="700" fill="#fff" font-family="Consolas,monospace">GND</text>
+<line x1="319" y1="445" x2="236" y2="445" stroke="#222" stroke-width="3" stroke-linecap="round"/>
+<rect x="36" y="423" width="200" height="44" rx="8" fill="#222"/>
+<text x="136" y="442" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">ESP32 GND</text>
+<text x="136" y="460" text-anchor="middle" font-size="12" fill="#fff">+ OLED GND</text>
+<circle cx="330" cy="497" r="11" fill="#e0b44c" stroke="#6b5310" stroke-width="2"/>
+<circle cx="330" cy="497" r="4.5" fill="#1f4fbf"/>
+<text x="350" y="502" font-size="15" font-weight="700" fill="#fff" font-family="Consolas,monospace">VCC</text>
+<line x1="319" y1="497" x2="236" y2="497" stroke="#f08c00" stroke-width="3" stroke-linecap="round"/>
+<rect x="36" y="475" width="200" height="44" rx="8" fill="#f08c00"/>
+<text x="136" y="494" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">ESP32 3V3</text>
+<text x="136" y="512" text-anchor="middle" font-size="12" fill="#fff">+ OLED VCC</text>
+<circle cx="330" cy="549" r="11" fill="#e0b44c" stroke="#6b5310" stroke-width="2"/>
+<circle cx="330" cy="549" r="4.5" fill="#1f4fbf"/>
+<text x="350" y="554" font-size="15" font-weight="700" fill="#fff" font-family="Consolas,monospace">SDA</text>
+<line x1="319" y1="549" x2="236" y2="549" stroke="#1c64d6" stroke-width="3" stroke-linecap="round"/>
+<rect x="36" y="527" width="200" height="44" rx="8" fill="#1c64d6"/>
+<text x="136" y="546" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">ESP32 GPIO8</text>
+<text x="136" y="564" text-anchor="middle" font-size="12" fill="#fff">+ OLED SDA</text>
+<circle cx="330" cy="601" r="11" fill="#e0b44c" stroke="#6b5310" stroke-width="2"/>
+<circle cx="330" cy="601" r="4.5" fill="#1f4fbf"/>
+<text x="350" y="606" font-size="15" font-weight="700" fill="#fff" font-family="Consolas,monospace">SCL</text>
+<line x1="319" y1="601" x2="236" y2="601" stroke="#c99700" stroke-width="3" stroke-linecap="round"/>
+<rect x="36" y="579" width="200" height="44" rx="8" fill="#c99700"/>
+<text x="136" y="598" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">ESP32 GPIO9</text>
+<text x="136" y="616" text-anchor="middle" font-size="12" fill="#fff">+ OLED SCL</text>
+<circle cx="330" cy="653" r="11" fill="#8a8a8a" stroke="#6b5310" stroke-width="2"/>
+<circle cx="330" cy="653" r="4.5" fill="#1f4fbf"/>
+<text x="350" y="658" font-size="15" font-weight="700" fill="#fff" font-family="Consolas,monospace">INT</text>
+<line x1="319" y1="653" x2="236" y2="653" stroke="#9a9a9a" stroke-width="3" stroke-linecap="round"/>
+<rect x="36" y="631" width="200" height="44" rx="8" fill="#9a9a9a"/>
+<text x="136" y="650" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">X khaali</text>
+<text x="136" y="668" text-anchor="middle" font-size="12" fill="#fff">kuch nahi</text>
+<rect x="36" y="860" width="1128" height="180" rx="12" fill="#f3faf5" stroke="#bfe3cb"/>
+<text x="56" y="892" font-size="19" font-weight="800" fill="#145c2e">Line number = wo number jo aap multimeter se keypad lines ko doge (sheet 2 dekho)</text>
+<rect x="56" y="912" width="126" height="36" rx="6" fill="#fff" stroke="#2a9d50"/>
+<text x="119" y="936" text-anchor="middle" font-size="17" fill="#111"><tspan font-weight="800" fill="#2a9d50">L1</tspan>  -&gt;  <tspan font-family="Consolas,monospace" font-weight="700">P00</tspan></text>
+<rect x="194" y="912" width="126" height="36" rx="6" fill="#fff" stroke="#2a9d50"/>
+<text x="257" y="936" text-anchor="middle" font-size="17" fill="#111"><tspan font-weight="800" fill="#2a9d50">L2</tspan>  -&gt;  <tspan font-family="Consolas,monospace" font-weight="700">P01</tspan></text>
+<rect x="332" y="912" width="126" height="36" rx="6" fill="#fff" stroke="#2a9d50"/>
+<text x="395" y="936" text-anchor="middle" font-size="17" fill="#111"><tspan font-weight="800" fill="#2a9d50">L3</tspan>  -&gt;  <tspan font-family="Consolas,monospace" font-weight="700">P02</tspan></text>
+<rect x="470" y="912" width="126" height="36" rx="6" fill="#fff" stroke="#2a9d50"/>
+<text x="533" y="936" text-anchor="middle" font-size="17" fill="#111"><tspan font-weight="800" fill="#2a9d50">L4</tspan>  -&gt;  <tspan font-family="Consolas,monospace" font-weight="700">P03</tspan></text>
+<rect x="608" y="912" width="126" height="36" rx="6" fill="#fff" stroke="#2a9d50"/>
+<text x="671" y="936" text-anchor="middle" font-size="17" fill="#111"><tspan font-weight="800" fill="#2a9d50">L5</tspan>  -&gt;  <tspan font-family="Consolas,monospace" font-weight="700">P04</tspan></text>
+<rect x="746" y="912" width="126" height="36" rx="6" fill="#fff" stroke="#2a9d50"/>
+<text x="809" y="936" text-anchor="middle" font-size="17" fill="#111"><tspan font-weight="800" fill="#2a9d50">L6</tspan>  -&gt;  <tspan font-family="Consolas,monospace" font-weight="700">P05</tspan></text>
+<rect x="884" y="912" width="126" height="36" rx="6" fill="#fff" stroke="#2a9d50"/>
+<text x="947" y="936" text-anchor="middle" font-size="17" fill="#111"><tspan font-weight="800" fill="#2a9d50">L7</tspan>  -&gt;  <tspan font-family="Consolas,monospace" font-weight="700">P06</tspan></text>
+<rect x="1022" y="912" width="126" height="36" rx="6" fill="#fff" stroke="#2a9d50"/>
+<text x="1085" y="936" text-anchor="middle" font-size="17" fill="#111"><tspan font-weight="800" fill="#2a9d50">L8</tspan>  -&gt;  <tspan font-family="Consolas,monospace" font-weight="700">P07</tspan></text>
+<rect x="56" y="958" width="126" height="36" rx="6" fill="#fff" stroke="#2a9d50"/>
+<text x="119" y="982" text-anchor="middle" font-size="17" fill="#111"><tspan font-weight="800" fill="#2a9d50">L9</tspan>  -&gt;  <tspan font-family="Consolas,monospace" font-weight="700">P10</tspan></text>
+<rect x="194" y="958" width="126" height="36" rx="6" fill="#fff" stroke="#2a9d50"/>
+<text x="257" y="982" text-anchor="middle" font-size="17" fill="#111"><tspan font-weight="800" fill="#2a9d50">L10</tspan>  -&gt;  <tspan font-family="Consolas,monospace" font-weight="700">P11</tspan></text>
+<rect x="332" y="958" width="126" height="36" rx="6" fill="#fff" stroke="#2a9d50"/>
+<text x="395" y="982" text-anchor="middle" font-size="17" fill="#111"><tspan font-weight="800" fill="#2a9d50">L11</tspan>  -&gt;  <tspan font-family="Consolas,monospace" font-weight="700">P12</tspan></text>
+<rect x="470" y="958" width="126" height="36" rx="6" fill="#fff" stroke="#2a9d50"/>
+<text x="533" y="982" text-anchor="middle" font-size="17" fill="#111"><tspan font-weight="800" fill="#2a9d50">L12</tspan>  -&gt;  <tspan font-family="Consolas,monospace" font-weight="700">P13</tspan></text>
+<rect x="608" y="958" width="126" height="36" rx="6" fill="#fff" stroke="#2a9d50"/>
+<text x="671" y="982" text-anchor="middle" font-size="17" fill="#111"><tspan font-weight="800" fill="#2a9d50">L13</tspan>  -&gt;  <tspan font-family="Consolas,monospace" font-weight="700">P14</tspan></text>
+<rect x="746" y="958" width="126" height="36" rx="6" fill="#fff" stroke="#2a9d50"/>
+<text x="809" y="982" text-anchor="middle" font-size="17" fill="#111"><tspan font-weight="800" fill="#2a9d50">L14</tspan>  -&gt;  <tspan font-family="Consolas,monospace" font-weight="700">P15</tspan></text>
+<rect x="884" y="958" width="126" height="36" rx="6" fill="#fff" stroke="#2a9d50"/>
+<text x="947" y="982" text-anchor="middle" font-size="17" fill="#111"><tspan font-weight="800" fill="#2a9d50">L15</tspan>  -&gt;  <tspan font-family="Consolas,monospace" font-weight="700">P16</tspan></text>
+<rect x="1022" y="958" width="126" height="36" rx="6" fill="#fff" stroke="#2a9d50"/>
+<text x="1085" y="982" text-anchor="middle" font-size="17" fill="#111"><tspan font-weight="800" fill="#2a9d50">L16</tspan>  -&gt;  <tspan font-family="Consolas,monospace" font-weight="700">P17</tspan></text>
+<text x="56" y="1026" font-size="14" fill="#333">14 lines mili? To P16, P17 khaali. Order galat ho to bhi chalega (KEY SETUP khud seekh lega). Ek line = ek pin. GND/VDD header pins pe keypad line kabhi nahi.</text>
+</svg>

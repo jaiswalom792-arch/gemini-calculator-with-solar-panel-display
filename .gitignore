@@ -1,0 +1,17 @@
+# Build output
+build/
+*.bin
+*.elf
+*.map
+*.hex
+
+# Secrets (kabhi commit mat karo)
+.env
+*.env
+secrets.h
+arduino_secrets.h
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

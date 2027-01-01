@@ -1,0 +1,278 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1270" viewBox="0 0 1000 1270" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<rect width="1000" height="1270" fill="#fff"/>
+<text x="500" y="42" text-anchor="middle" font-size="27" font-weight="800" fill="#111">Via sheet: kaunsa via kis Line ka hai</text>
+<text x="500" y="68" text-anchor="middle" font-size="14" fill="#555">"via_map.png" photo ke numbers ke saath use karo. Multimeter BEEP mode. Koi key mat dabana.</text>
+<circle cx="38" cy="106" r="14" fill="#2a9d50"/><text x="38" y="111" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">1</text>
+<text x="62" y="104" font-size="14" fill="#222">V1 pe ek probe rakho. Dusre probe se baaki sab via aur P-pads chhuo. V1 aur jahan-jahan beep aaye, un sab</text>
+<text x="62" y="122" font-size="14" fill="#222">boxes me 1 likho.</text>
+<circle cx="38" cy="152" r="14" fill="#2a9d50"/><text x="38" y="157" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">2</text>
+<text x="62" y="150" font-size="14" fill="#222">Sabse pehla KHAALI box lo (jaise V2). Use baaki khaali boxes se check karo, beep wale sab me 2. Phir 3,</text>
+<text x="62" y="168" font-size="14" fill="#222">4, 5...</text>
+<circle cx="38" cy="198" r="14" fill="#2a9d50"/><text x="38" y="203" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">3</text>
+<text x="62" y="196" font-size="14" fill="#222">Har group ko BT+ aur BT- pad se bhi check karo. Beep aaye to wo Casio ki power line hai: us number ke</text>
+<text x="62" y="214" font-size="14" fill="#222">aage X (wire nahi).</text>
+<circle cx="38" cy="244" r="14" fill="#2a9d50"/><text x="38" y="249" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">4</text>
+<text x="62" y="242" font-size="14" fill="#222">Har bache number ka ek point chuno (golden P-pad mile to best). Wahan se wire: Line 1 -> P00, 2 -> P01</text>
+<text x="62" y="260" font-size="14" fill="#222">... (sheet 1).</text>
+<rect x="24" y="300" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="36" y="328" font-size="18" font-weight="800" fill="#c62828">V1</text>
+<text x="106" y="328" font-size="13" fill="#666">Line</text>
+<rect x="142" y="307" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="24" y="350" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="36" y="378" font-size="18" font-weight="800" fill="#c62828">V2</text>
+<text x="106" y="378" font-size="13" fill="#666">Line</text>
+<rect x="142" y="357" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="24" y="400" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="36" y="428" font-size="18" font-weight="800" fill="#c62828">V3</text>
+<text x="106" y="428" font-size="13" fill="#666">Line</text>
+<rect x="142" y="407" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="24" y="450" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="36" y="478" font-size="18" font-weight="800" fill="#c62828">V4</text>
+<text x="106" y="478" font-size="13" fill="#666">Line</text>
+<rect x="142" y="457" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="24" y="500" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="36" y="528" font-size="18" font-weight="800" fill="#c62828">V5</text>
+<text x="106" y="528" font-size="13" fill="#666">Line</text>
+<rect x="142" y="507" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="24" y="550" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="36" y="578" font-size="18" font-weight="800" fill="#c62828">V6</text>
+<text x="106" y="578" font-size="13" fill="#666">Line</text>
+<rect x="142" y="557" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="24" y="600" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="36" y="628" font-size="18" font-weight="800" fill="#c62828">V7</text>
+<text x="106" y="628" font-size="13" fill="#666">Line</text>
+<rect x="142" y="607" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="24" y="650" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="36" y="678" font-size="18" font-weight="800" fill="#c62828">V8</text>
+<text x="106" y="678" font-size="13" fill="#666">Line</text>
+<rect x="142" y="657" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="24" y="700" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="36" y="728" font-size="18" font-weight="800" fill="#c62828">V9</text>
+<text x="106" y="728" font-size="13" fill="#666">Line</text>
+<rect x="142" y="707" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="24" y="750" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="36" y="778" font-size="18" font-weight="800" fill="#c62828">V10</text>
+<text x="106" y="778" font-size="13" fill="#666">Line</text>
+<rect x="142" y="757" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="24" y="800" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="36" y="828" font-size="18" font-weight="800" fill="#c62828">V11</text>
+<text x="106" y="828" font-size="13" fill="#666">Line</text>
+<rect x="142" y="807" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="24" y="850" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="36" y="878" font-size="18" font-weight="800" fill="#c62828">V12</text>
+<text x="106" y="878" font-size="13" fill="#666">Line</text>
+<rect x="142" y="857" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="24" y="900" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="36" y="928" font-size="18" font-weight="800" fill="#c62828">V13</text>
+<text x="106" y="928" font-size="13" fill="#666">Line</text>
+<rect x="142" y="907" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="24" y="950" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="36" y="978" font-size="18" font-weight="800" fill="#c62828">V14</text>
+<text x="106" y="978" font-size="13" fill="#666">Line</text>
+<rect x="142" y="957" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="24" y="1000" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="36" y="1028" font-size="18" font-weight="800" fill="#c62828">V15</text>
+<text x="106" y="1028" font-size="13" fill="#666">Line</text>
+<rect x="142" y="1007" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="24" y="1050" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="36" y="1078" font-size="18" font-weight="800" fill="#c62828">V16</text>
+<text x="106" y="1078" font-size="13" fill="#666">Line</text>
+<rect x="142" y="1057" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="262" y="300" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="274" y="328" font-size="18" font-weight="800" fill="#c62828">V17</text>
+<text x="344" y="328" font-size="13" fill="#666">Line</text>
+<rect x="380" y="307" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="262" y="350" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="274" y="378" font-size="18" font-weight="800" fill="#c62828">V18</text>
+<text x="344" y="378" font-size="13" fill="#666">Line</text>
+<rect x="380" y="357" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="262" y="400" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="274" y="428" font-size="18" font-weight="800" fill="#c62828">V19</text>
+<text x="344" y="428" font-size="13" fill="#666">Line</text>
+<rect x="380" y="407" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="262" y="450" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="274" y="478" font-size="18" font-weight="800" fill="#c62828">V20</text>
+<text x="344" y="478" font-size="13" fill="#666">Line</text>
+<rect x="380" y="457" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="262" y="500" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="274" y="528" font-size="18" font-weight="800" fill="#c62828">V21</text>
+<text x="344" y="528" font-size="13" fill="#666">Line</text>
+<rect x="380" y="507" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="262" y="550" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="274" y="578" font-size="18" font-weight="800" fill="#c62828">V22</text>
+<text x="344" y="578" font-size="13" fill="#666">Line</text>
+<rect x="380" y="557" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="262" y="600" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="274" y="628" font-size="18" font-weight="800" fill="#c62828">V23</text>
+<text x="344" y="628" font-size="13" fill="#666">Line</text>
+<rect x="380" y="607" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="262" y="650" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="274" y="678" font-size="18" font-weight="800" fill="#c62828">V24</text>
+<text x="344" y="678" font-size="13" fill="#666">Line</text>
+<rect x="380" y="657" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="262" y="700" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="274" y="728" font-size="18" font-weight="800" fill="#c62828">V25</text>
+<text x="344" y="728" font-size="13" fill="#666">Line</text>
+<rect x="380" y="707" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="262" y="750" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="274" y="778" font-size="18" font-weight="800" fill="#c62828">V26</text>
+<text x="344" y="778" font-size="13" fill="#666">Line</text>
+<rect x="380" y="757" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="262" y="800" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="274" y="828" font-size="18" font-weight="800" fill="#c62828">V27</text>
+<text x="344" y="828" font-size="13" fill="#666">Line</text>
+<rect x="380" y="807" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="262" y="850" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="274" y="878" font-size="18" font-weight="800" fill="#c62828">V28</text>
+<text x="344" y="878" font-size="13" fill="#666">Line</text>
+<rect x="380" y="857" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="262" y="900" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="274" y="928" font-size="18" font-weight="800" fill="#c62828">V29</text>
+<text x="344" y="928" font-size="13" fill="#666">Line</text>
+<rect x="380" y="907" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="262" y="950" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="274" y="978" font-size="18" font-weight="800" fill="#c62828">V30</text>
+<text x="344" y="978" font-size="13" fill="#666">Line</text>
+<rect x="380" y="957" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="262" y="1000" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="274" y="1028" font-size="18" font-weight="800" fill="#c62828">V31</text>
+<text x="344" y="1028" font-size="13" fill="#666">Line</text>
+<rect x="380" y="1007" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="262" y="1050" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="274" y="1078" font-size="18" font-weight="800" fill="#c62828">V32</text>
+<text x="344" y="1078" font-size="13" fill="#666">Line</text>
+<rect x="380" y="1057" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="500" y="300" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="512" y="328" font-size="18" font-weight="800" fill="#c62828">V33</text>
+<text x="582" y="328" font-size="13" fill="#666">Line</text>
+<rect x="618" y="307" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="500" y="350" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="512" y="378" font-size="18" font-weight="800" fill="#c62828">V34</text>
+<text x="582" y="378" font-size="13" fill="#666">Line</text>
+<rect x="618" y="357" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="500" y="400" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="512" y="428" font-size="18" font-weight="800" fill="#c62828">V35</text>
+<text x="582" y="428" font-size="13" fill="#666">Line</text>
+<rect x="618" y="407" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="500" y="450" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="512" y="478" font-size="18" font-weight="800" fill="#c62828">V36</text>
+<text x="582" y="478" font-size="13" fill="#666">Line</text>
+<rect x="618" y="457" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="500" y="500" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="512" y="528" font-size="18" font-weight="800" fill="#c62828">V37</text>
+<text x="582" y="528" font-size="13" fill="#666">Line</text>
+<rect x="618" y="507" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="500" y="550" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="512" y="578" font-size="18" font-weight="800" fill="#c62828">V38</text>
+<text x="582" y="578" font-size="13" fill="#666">Line</text>
+<rect x="618" y="557" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="500" y="600" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="512" y="628" font-size="18" font-weight="800" fill="#c62828">V39</text>
+<text x="582" y="628" font-size="13" fill="#666">Line</text>
+<rect x="618" y="607" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="500" y="650" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="512" y="678" font-size="18" font-weight="800" fill="#c62828">V40</text>
+<text x="582" y="678" font-size="13" fill="#666">Line</text>
+<rect x="618" y="657" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="500" y="700" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="512" y="728" font-size="18" font-weight="800" fill="#c62828">V41</text>
+<text x="582" y="728" font-size="13" fill="#666">Line</text>
+<rect x="618" y="707" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="500" y="750" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="512" y="778" font-size="18" font-weight="800" fill="#c62828">V42</text>
+<text x="582" y="778" font-size="13" fill="#666">Line</text>
+<rect x="618" y="757" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="500" y="800" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="512" y="828" font-size="18" font-weight="800" fill="#c62828">V43</text>
+<text x="582" y="828" font-size="13" fill="#666">Line</text>
+<rect x="618" y="807" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="500" y="850" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="512" y="878" font-size="18" font-weight="800" fill="#c62828">V44</text>
+<text x="582" y="878" font-size="13" fill="#666">Line</text>
+<rect x="618" y="857" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="500" y="900" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="512" y="928" font-size="18" font-weight="800" fill="#c62828">V45</text>
+<text x="582" y="928" font-size="13" fill="#666">Line</text>
+<rect x="618" y="907" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="500" y="950" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="512" y="978" font-size="18" font-weight="800" fill="#c62828">V46</text>
+<text x="582" y="978" font-size="13" fill="#666">Line</text>
+<rect x="618" y="957" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="500" y="1000" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="512" y="1028" font-size="18" font-weight="800" fill="#c62828">V47</text>
+<text x="582" y="1028" font-size="13" fill="#666">Line</text>
+<rect x="618" y="1007" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="500" y="1050" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="512" y="1078" font-size="18" font-weight="800" fill="#c62828">V48</text>
+<text x="582" y="1078" font-size="13" fill="#666">Line</text>
+<rect x="618" y="1057" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="738" y="300" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="750" y="328" font-size="18" font-weight="800" fill="#c62828">V49</text>
+<text x="820" y="328" font-size="13" fill="#666">Line</text>
+<rect x="856" y="307" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="738" y="350" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="750" y="378" font-size="18" font-weight="800" fill="#c62828">V50</text>
+<text x="820" y="378" font-size="13" fill="#666">Line</text>
+<rect x="856" y="357" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="738" y="400" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="750" y="428" font-size="18" font-weight="800" fill="#c62828">V51</text>
+<text x="820" y="428" font-size="13" fill="#666">Line</text>
+<rect x="856" y="407" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="738" y="450" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="750" y="478" font-size="18" font-weight="800" fill="#c62828">V52</text>
+<text x="820" y="478" font-size="13" fill="#666">Line</text>
+<rect x="856" y="457" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="738" y="500" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="750" y="528" font-size="18" font-weight="800" fill="#c62828">V53</text>
+<text x="820" y="528" font-size="13" fill="#666">Line</text>
+<rect x="856" y="507" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="738" y="550" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="750" y="578" font-size="18" font-weight="800" fill="#c62828">V54</text>
+<text x="820" y="578" font-size="13" fill="#666">Line</text>
+<rect x="856" y="557" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="738" y="600" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="750" y="628" font-size="18" font-weight="800" fill="#c62828">V55</text>
+<text x="820" y="628" font-size="13" fill="#666">Line</text>
+<rect x="856" y="607" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="738" y="650" width="228" height="42" rx="6" fill="#fafafa" stroke="#bbb"/>
+<text x="750" y="678" font-size="18" font-weight="800" fill="#c62828">V56</text>
+<text x="820" y="678" font-size="13" fill="#666">Line</text>
+<rect x="856" y="657" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="738" y="700" width="228" height="42" rx="6" fill="#fff7d6" stroke="#d4a017"/>
+<text x="750" y="728" font-size="18" font-weight="800" fill="#8a6a00">P150</text>
+<text x="820" y="728" font-size="13" fill="#666">Line</text>
+<rect x="856" y="707" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="738" y="750" width="228" height="42" rx="6" fill="#fff7d6" stroke="#d4a017"/>
+<text x="750" y="778" font-size="18" font-weight="800" fill="#8a6a00">P151</text>
+<text x="820" y="778" font-size="13" fill="#666">Line</text>
+<rect x="856" y="757" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="738" y="800" width="228" height="42" rx="6" fill="#fff7d6" stroke="#d4a017"/>
+<text x="750" y="828" font-size="18" font-weight="800" fill="#8a6a00">P152</text>
+<text x="820" y="828" font-size="13" fill="#666">Line</text>
+<rect x="856" y="807" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="738" y="850" width="228" height="42" rx="6" fill="#fff7d6" stroke="#d4a017"/>
+<text x="750" y="878" font-size="18" font-weight="800" fill="#8a6a00">P153</text>
+<text x="820" y="878" font-size="13" fill="#666">Line</text>
+<rect x="856" y="857" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="738" y="900" width="228" height="42" rx="6" fill="#fff7d6" stroke="#d4a017"/>
+<text x="750" y="928" font-size="18" font-weight="800" fill="#8a6a00">P154</text>
+<text x="820" y="928" font-size="13" fill="#666">Line</text>
+<rect x="856" y="907" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="738" y="950" width="228" height="42" rx="6" fill="#fff7d6" stroke="#d4a017"/>
+<text x="750" y="978" font-size="18" font-weight="800" fill="#8a6a00">P155</text>
+<text x="820" y="978" font-size="13" fill="#666">Line</text>
+<rect x="856" y="957" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="738" y="1000" width="228" height="42" rx="6" fill="#fff7d6" stroke="#d4a017"/>
+<text x="750" y="1028" font-size="18" font-weight="800" fill="#8a6a00">P156</text>
+<text x="820" y="1028" font-size="13" fill="#666">Line</text>
+<rect x="856" y="1007" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="738" y="1050" width="228" height="42" rx="6" fill="#fff7d6" stroke="#d4a017"/>
+<text x="750" y="1078" font-size="18" font-weight="800" fill="#8a6a00">P157</text>
+<text x="820" y="1078" font-size="13" fill="#666">Line</text>
+<rect x="856" y="1057" width="96" height="28" rx="4" fill="#fff" stroke="#888"/>
+<rect x="20" y="1110" width="960" height="146" rx="10" fill="#fff4e5" stroke="#f0b35a"/>
+<text x="36" y="1138" font-size="14" fill="#8a4b00">- Probe ki nok chhed ke andar copper ko chhuye. Beep na aaye to ring ke upar ka hara coating blade se halka khurach do.</text>
+<text x="36" y="1162" font-size="14" fill="#8a4b00">- Solder karte waqt solder chhed se dusri (key wali) side tak mat jaane do, warna us key ka contact kharab ho sakta hai.</text>
+<text x="36" y="1186" font-size="14" fill="#8a4b00">- Lagbhag 14 number (lines) aane chahiye. Power wale (X) hata ke 16 se zyada bachein to ruk jaana aur bata dena.</text>
+<text x="36" y="1210" font-size="14" fill="#8a4b00">- Wire lagane ke baad Key test (SHIFT+MENU > 1): jo key kuch na dikhaye, uski line ka via is side pe nahi hai ya chhoot gaya.</text>
+</svg>
